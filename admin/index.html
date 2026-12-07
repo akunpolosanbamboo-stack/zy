@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — SMP Negeri 02 Nalumsari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .admin-login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      padding: 20px;
+    }
+    .login-card {
+      background: var(--white);
+      padding: 36px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-lg);
+    }
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .side-nav { list-style: none; margin-top: 24px; }
+    .side-nav button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .side-nav button:hover, .side-nav button.active {
+      background: rgba(234,179,8,0.16);
+      color: var(--gold-400);
+    }
+    .admin-main { padding: 28px; background: var(--slate-50); overflow-y: auto; }
+    .admin-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .badge-count {
+      background: var(--red-600);
+      color: var(--white);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 6px; }
+    .btn-danger { background: var(--red-600); color: var(--white); }
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    @media (max-width: 860px) {
+      .admin-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="admin-login-wrap">
+    <div class="login-card">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+        <div class="brand-logo">02</div>
+        <div>
+          <h2 style="font-size:1.15rem; color:var(--navy-900);">Admin Control Panel</h2>
+          <small style="color:var(--slate-600);">SMP Negeri 02 Nalumsari</small>
+        </div>
+      </div>
+      <div id="modeBadgeLogin" style="margin-bottom:14px;"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Admin</label>
+          <input type="email" id="adminUser" class="form-control" placeholder="admin@smpn02nalumsari.sch.id" required>
+        </div>
+        <div class="form-group">
+          <label>Kata Sandi</label>
+          <input type="password" id="adminPass" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-navy" style="width:100%;">Masuk ke Dashboard</button>
+      </form>
+      <div id="demoHintBox" style="margin-top:16px; padding:12px; background:var(--slate-100); border-radius:8px; font-size:0.78rem; color:var(--slate-600);">
+        <strong>Mode Lokal (Sebelum Firebase diisi):</strong><br>
+        Email: <code>admin@smpn02nalumsari.sch.id</code><br>
+        Pass: <code>admin123</code>
+      </div>
+      <div style="text-align:center; margin-top:14px;">
+        <a href="/" style="font-size:0.84rem; color:var(--blue-600); text-decoration:none; font-weight:600;">← Kembali ke Halaman Depan Sekolah</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SCREEN -->
+  <div id="dashboardScreen" class="admin-layout" style="display:none;">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">02</div>
+          <div class="brand-text">
+            <h1>Panel Admin</h1>
+            <span>SMPN 02 Nalumsari</span>
+          </div>
+        </div>
+        <ul class="side-nav">
+          <li><button class="active" data-nav="sec-overview">Ringkasan Dashboard</button></li>
+          <li><button data-nav="sec-acara">Kelola Acara & Berita</button></li>
+          <li><button data-nav="sec-pengumuman">Pengumuman Resmi</button></li>
+          <li><button data-nav="sec-prestasi">Data Prestasi Siswa</button></li>
+          <li><button data-nav="sec-guru">Direktori Guru & Staf</button></li>
+          <li><button data-nav="sec-ekskul">Ekstrakurikuler</button></li>
+          <li><button data-nav="sec-galeri">Galeri & Unduhan</button></li>
+          <li><button data-nav="sec-ppdb">Pengaturan PPDB</button></li>
+          <li><button data-nav="sec-profil">Identitas & Sambutan</button></li>
+          <li><button data-nav="sec-pesan">Kotak Masuk <span id="unreadBadge" class="badge-count">0</span></button></li>
+        </ul>
+      </div>
+      <div style="padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);">
+        <div id="adminEmailLabel" style="font-size:0.75rem; color:#94a3b8; margin-bottom:10px; word-break:break-all;"></div>
+        <a href="/" target="_blank" class="btn btn-outline" style="width:100%; margin-bottom:8px; font-size:0.82rem;">Lihat Web Publik ↗</a>
+        <button id="logoutBtn" class="btn btn-danger" style="width:100%; font-size:0.82rem;">Keluar (Logout)</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h2 id="pageHeading" style="color:var(--navy-900); font-size:1.45rem;">Ringkasan Dashboard</h2>
+          <small id="cloudSyncStatus" style="color:var(--slate-600);">Menghubungkan database...</small>
+        </div>
+        <button id="resetDemoBtn" class="btn btn-sm" style="background:var(--slate-200); color:var(--slate-800);">Reset Data Awal</button>
+      </div>
+
+      <!-- 1. OVERVIEW -->
+      <section id="sec-overview" class="admin-section active">
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="card"><div class="stat-num" id="ovAcara">0</div><div class="stat-label">Acara & Berita</div></div>
+          <div class="card"><div class="stat-num" id="ovPrestasi">0</div><div class="stat-label">Data Prestasi</div></div>
+          <div class="card"><div class="stat-num" id="ovGuru">0</div><div class="stat-label">Guru & Staf</div></div>
+          <div class="card"><div class="stat-num" id="ovPesan">0</div><div class="stat-label">Pesan Masuk</div></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px; color:var(--navy-900);">Pintasan Cepat Pengelola Web</h3>
+          <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:16px;">Setiap perubahan yang disimpan di sini akan otomatis tampil di halaman publik sekolah.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="document.querySelector('[data-nav=sec-acara]').click()">+ Tambah Acara Saat Ini</button>
+            <button class="btn btn-navy" onclick="document.querySelector('[data-nav=sec-ppdb]').click()">Atur Status PPDB</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ACARA & BERITA -->
+      <section id="sec-acara" class="admin-section">
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:14px;">Tambah / Posting Acara & Berita Sekolah</h3>
+          <form id="formAcara">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Judul Acara / Kegiatan</label>
+                <input type="text" id="acJudul" class="form-control" required placeholder="Contoh: Peringatan HUT RI ke-81 di SMPN 02 Nalumsari">
+              </div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="acKategori" class="form-control">
+                  <option>Acara Utama</option>
+                  <option>Akademik</option>
+                  <option>Kesiswaan</option>
+                  <option>Olahraga & Seni</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tanggal Pelaksanaan</label>
+                <input type="date" id="acTanggal" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Lokasi Kegiatan</label>
+                <input type="text" id="acLokasi" class="form-control" required placeholder="Aula / Lapangan Utama SMPN 02 Nalumsari">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>URL Foto / Dokumentasi (atau pilih file gambar)</label>
+              <input type="text" id="acGambar" class="form-control" value="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80">
+              <input type="file" id="acFile" accept="image/*" style="margin-top:6px; font-size:0.82rem;">
+            </div>
+            <div class="form-group">
+              <label>Ringkasan Singkat (Tampil di Kartu Depan)</label>
+              <input type="text" id="acRingkasan" class="form-control" required placeholder="Deskripsi singkat 1-2 kalimat...">
+            </div>
+            <div class="form-group">
+              <label>Isi Lengkap Berita / Detail Acara</label>
+              <textarea id="acIsi" rows="4" class="form-control" required placeholder="Tuliskan detail lengkap acara..."></textarea>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; margin-bottom:16px;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700;">
+                <input type="checkbox" id="acPinned"> Sematkan di Paling Atas (Pin)
+              </label>
+              <select id="acStatus" class="form-control" style="width:auto;">
+                <option value="Publish">Publish (Tayang)</option>
+                <option value="Draft">Draft (Simpan Dulu)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-navy">Simpan & Publikasikan Acara</button>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Judul Acara</th><th>Kategori</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="adminAcaraBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. PENGUMUMAN -->
+      <section id="sec-pengumuman" class="admin-section">
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:14px;">Buat Pengumuman Resmi</h3>
+          <form id="formPengumuman">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Judul Pengumuman</label>
+                <input type="text" id="pgJudul" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Prioritas</label>
+                <select id="pgPrioritas" class="form-control">
+                  <option>Penting</option>
+                  <option>Info</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Isi Pengumuman</label>
+              <textarea id="pgIsi" rows="3" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-navy">Terbitkan Pengumuman</button>
+          </form>
+        </div>
+        <div id="adminPengumumanList" class="grid-2"></div>
+      </section>
+
+      <!-- 4. PRESTASI -->
+      <section id="sec-prestasi" class="admin-section">
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:14px;">Input Prestasi Baru</h3>
+          <form id="formPrestasi">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Nama Kejuaraan / Lomba</label>
+                <input type="text" id="prJudul" class="form-control" required placeholder="Juara 1 OSN Matematika...">
+              </div>
+              <div class="form-group">
+                <label>Nama Siswa / Tim Peraih</label>
+                <input type="text" id="prPeraih" class="form-control" required placeholder="Nama Siswa (Kelas)">
+              </div>
+              <div class="form-group">
+                <label>Bidang</label>
+                <select id="prKategori" class="form-control">
+                  <option>Akademik</option>
+                  <option>Non-Akademik</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tingkat & Tahun</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="prTingkat" class="form-control" placeholder="Kabupaten / Provinsi" required>
+                  <input type="text" id="prTahun" class="form-control" value="2026" style="width:100px;" required>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy">Tambah Data Prestasi</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kejuaraan</th><th>Peraih</th><th>Bidang</th><th>Tingkat</th><th>Tahun</th><th>Aksi</th></tr></thead>
+            <tbody id="adminPrestasiBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. GURU & STAF -->
+      <section id="sec-guru" class="admin-section">
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:14px;">Tambah Data Guru / Tenaga Kependidikan</h3>
+          <form id="formGuru">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Nama Lengkap & Gelar</label>
+                <input type="text" id="grNama" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Jabatan</label>
+                <input type="text" id="grJabatan" class="form-control" required placeholder="Guru Mapel / Wali Kelas">
+              </div>
+              <div class="form-group">
+                <label>Mata Pelajaran / Bagian</label>
+                <input type="text" id="grMapel" class="form-control" required placeholder="Bahasa Indonesia / TU">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy">Simpan Data Guru</button>
+          </form>
+        </div>
+        <div class="grid-3" id="adminGuruGrid"></div>
+      </section>
+
+      <!-- 6. EKSKUL -->
+      <section id="sec-ekskul" class="admin-section">
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:14px;">Tambah Ekstrakurikuler</h3>
+          <form id="formEkskul">
+            <div class="grid-2">
+              <div class="form-group"><label>Nama Ekskul</label><input type="text" id="ekNama" class="form-control" required></div>
+              <div class="form-group"><label>Kategori</label><input type="text" id="ekKategori" class="form-control" placeholder="Olahraga / Seni / Akademik" required></div>
+              <div class="form-group"><label>Jadwal Latihan</label><input type="text" id="ekJadwal" class="form-control" placeholder="Sabtu, 14.00 WIB" required></div>
+              <div class="form-group"><label>Nama Pembina</label><input type="text" id="ekPembina" class="form-control" required></div>
+            </div>
+            <div class="form-group"><label>Deskripsi Singkat</label><input type="text" id="ekDeskripsi" class="form-control" required></div>
+            <button type="submit" class="btn btn-navy">Tambah Ekskul</button>
+          </form>
+        </div>
+        <div class="grid-3" id="adminEkskulGrid"></div>
+      </section>
+
+      <!-- 7. GALERI & UNDUHAN -->
+      <section id="sec-galeri" class="admin-section">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Tambah Foto Galeri</h3>
+            <form id="formGaleri">
+              <div class="form-group"><label>Judul Dokumentasi</label><input type="text" id="glJudul" class="form-control" required></div>
+              <div class="form-group">
+                <label>URL Gambar / Upload Foto</label>
+                <input type="text" id="glUrl" class="form-control" value="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" required>
+                <input type="file" id="glFile" accept="image/*" style="margin-top:6px; font-size:0.82rem;">
+              </div>
+              <button type="submit" class="btn btn-navy">Upload ke Galeri</button>
+            </form>
+            <div id="adminGaleriList" style="margin-top:18px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Tambah Dokumen Unduhan (PDF)</h3>
+            <form id="formUnduhan">
+              <div class="form-group"><label>Nama Dokumen</label><input type="text" id="dlJudul" class="form-control" required placeholder="Surat Edaran / Formulir"></div>
+              <div class="form-group"><label>Keterangan Ukuran/Format</label><input type="text" id="dlUkuran" class="form-control" value="PDF • 1.0 MB" required></div>
+              <div class="form-group"><label>Link File (Google Drive / URL PDF)</label><input type="text" id="dlLink" class="form-control" value="#" required></div>
+              <button type="submit" class="btn btn-navy">Tambah Dokumen</button>
+            </form>
+            <div id="adminUnduhanList" style="margin-top:18px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PENGATURAN PPDB -->
+      <section id="sec-ppdb" class="admin-section">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Kontrol Banner & Informasi PPDB</h3>
+          <form id="formPpdb">
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="setPpdbAktif">
+                <span>Aktifkan Banner Pengumuman PPDB di Bagian Paling Atas Website</span>
+              </label>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>Tahun Ajaran</label><input type="text" id="setPpdbTahun" class="form-control"></div>
+              <div class="form-group"><label>Kuota Daya Tampung</label><input type="text" id="setPpdbKuota" class="form-control"></div>
+            </div>
+            <div class="form-group"><label>Teks Banner Atas</label><input type="text" id="setPpdbBanner" class="form-control"></div>
+            <div class="form-group"><label>Jadwal Pendaftaran & Daftar Ulang</label><input type="text" id="setPpdbJadwal" class="form-control"></div>
+            <button type="submit" class="btn btn-primary">Simpan Pengaturan PPDB</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 9. IDENTITAS & SAMBUTAN -->
+      <section id="sec-profil" class="admin-section">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Edit Identitas Sekolah, Statistik & Sambutan Kepala Sekolah</h3>
+          <form id="formProfil">
+            <div class="grid-4">
+              <div class="form-group"><label>Jumlah Siswa</label><input type="text" id="setSiswa" class="form-control"></div>
+              <div class="form-group"><label>Jumlah Guru</label><input type="text" id="setGuru" class="form-control"></div>
+              <div class="form-group"><label>Jumlah Ekskul</label><input type="text" id="setEkskul" class="form-control"></div>
+              <div class="form-group"><label>Akreditasi</label><input type="text" id="setAkreditasi" class="form-control"></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>Nama Kepala Sekolah</label><input type="text" id="setKepsekNama" class="form-control"></div>
+              <div class="form-group"><label>Nomor WhatsApp Admin (format 628...)</label><input type="text" id="setWa" class="form-control"></div>
+            </div>
+            <div class="form-group"><label>Tagline Utama Hero</label><input type="text" id="setTagline" class="form-control"></div>
+            <div class="form-group"><label>Sambutan Lengkap Kepala Sekolah</label><textarea id="setSambutan" rows="5" class="form-control"></textarea></div>
+            <button type="submit" class="btn btn-navy">Simpan Perubahan Identitas</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 10. KOTAK MASUK -->
+      <section id="sec-pesan" class="admin-section">
+        <div id="adminPesanList" class="grid-2"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
