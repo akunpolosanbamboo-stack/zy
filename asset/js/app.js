@@ -7,24 +7,93 @@ function setText(id, val) {
   if (el) el.textContent = val;
 }
 
-function initPage(data) {
+function assignStaggerIndexes(container) {
+  if (!container) return;
+  const items = container.querySelectorAll('.stagger-item');
+  items.forEach((el, idx) => {
+    el.style.setProperty('--stagger-i', idx);
+    // Restart CSS spring animation cleanly on tab entry
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+  });
+}
+
+function initMotionEngines() {
+  // 1. Lenis smooth scroll
+  if (window.Lenis) {
+    const lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  // 2. GSAP ambient float & hero entrance
+  if (window.gsap) {
+    window.gsap.from('.ios-header-glass', {
+      y: -24,
+      opacity: 0,
+      duration: 0.85,
+      ease: 'elastic.out(1, 0.72)'
+    });
+    window.gsap.to('.orb-1', { x: 26, y: -22, duration: 5.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    window.gsap.to('.orb-2', { x: -24, y: 20, duration: 6.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  }
+}
+
+function updateDockThumb(activeBtn) {
+  const thumb = document.getElementById('dockLiquidThumb');
+  if (!thumb || !activeBtn) return;
+  thumb.style.width = `${activeBtn.offsetWidth}px`;
+  thumb.style.transform = `translateX(${activeBtn.offsetLeft - 10}px)`;
+}
+
+function switchMainTab(tabId) {
+  document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.querySelector(`.dock-item[data-tab="${tabId}"]`);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    updateDockThumb(activeBtn);
+  }
+
+  document.querySelectorAll('.ios-tab-view').forEach(view => view.classList.remove('is-active'));
+  const targetView = document.getElementById(tabId);
+  if (targetView) {
+    targetView.classList.add('is-active');
+    assignStaggerIndexes(targetView);
+
+    if (window.Motion && window.Motion.animate) {
+      window.Motion.animate(
+        targetView,
+        { opacity: [0.3, 1], scale: [0.985, 1] },
+        { duration: 0.45, easing: [0.22, 1.35, 0.36, 1] }
+      );
+    }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderAll(data) {
   db = data;
   const s = db.settings;
 
-  // PPDB Banner
-  const banner = document.getElementById('ppdbBanner');
-  if (banner) {
-    if (s.ppdb.aktif) {
-      banner.style.display = 'flex';
-      setText('ppdbBannerText', s.ppdb.bannerText);
-    } else {
-      banner.style.display = 'none';
-    }
+  const ppdbWrap = document.getElementById('ppdbFloatWrap');
+  if (ppdbWrap) {
+    ppdbWrap.style.display = s.ppdb.aktif ? 'flex' : 'none';
+    setText('ppdbBannerText', s.ppdb.bannerText);
   }
 
   setText('navSchoolName', s.namaSekolah);
   setText('heroTagline', s.tagline);
   setText('heroDesc', s.deskripsiHero);
+  setText('profilNpsn', s.npsn);
+  setText('profilAkreditasi', s.akreditasi);
   const heroImg = document.getElementById('heroImg');
   if (heroImg && s.heroImage) heroImg.src = s.heroImage;
 
@@ -35,60 +104,51 @@ function initPage(data) {
 
   setText('kepsekNama', s.kepsek.nama);
   setText('kepsekNip', 'NIP. ' + s.kepsek.nip);
-  setText('kepsekSingkat', '"' + s.kepsek.sambutanSingkat + '"');
   const kepsekFoto = document.getElementById('kepsekFoto');
   if (kepsekFoto && s.kepsek.foto) kepsekFoto.src = s.kepsek.foto;
-
-  const sambutanFullEl = document.getElementById('kepsekLengkap');
-  if (sambutanFullEl) {
-    sambutanFullEl.innerHTML = s.kepsek.sambutanLengkap.split('\n').map(p => `<p style="margin-bottom:12px;">${p}</p>`).join('');
+  const kepsekFull = document.getElementById('kepsekLengkap');
+  if (kepsekFull) {
+    kepsekFull.innerHTML = s.kepsek.sambutanLengkap.split('
+').map(p => `<p style="margin-bottom:10px;">${p}</p>`).join('');
   }
 
   setText('profilSejarah', s.sejarah);
-  setText('profilNpsn', s.npsn);
-  setText('profilAkreditasi', s.akreditasi);
-  setText('profilAlamat', s.alamat);
   setText('profilVisi', s.visi);
+  setText('profilAlamat', s.alamat);
+  const misiEl = document.getElementById('profilMisi');
+  if (misiEl) misiEl.innerHTML = s.misi.map(m => `<li style="margin-bottom:6px;">${m}</li>`).join('');
 
-  const misiList = document.getElementById('profilMisi');
-  if (misiList) {
-    misiList.innerHTML = s.misi.map(m => `<li style="margin-bottom:8px;">${m}</li>`).join('');
-  }
-
-  const tatibList = document.getElementById('profilTatib');
-  if (tatibList) {
-    tatibList.innerHTML = s.tataTertib.map((t, i) => `
-      <div class="card" style="padding:16px; display:flex; gap:12px; align-items:flex-start;">
-        <span class="tag-chip tag-gold" style="margin:0;">${i + 1}</span>
-        <p style="font-size:0.92rem;">${t}</p>
+  const tatibEl = document.getElementById('profilTatib');
+  if (tatibEl) {
+    tatibEl.innerHTML = s.tataTertib.map((t, i) => `
+      <div class="ios-card stagger-item" style="display:flex; gap:12px; align-items:center;">
+        <span class="ios-badge ios-badge-amber" style="margin:0;">${i + 1}</span>
+        <p style="font-size:0.9rem;">${t}</p>
       </div>
     `).join('');
   }
 
-  const fasGrid = document.getElementById('fasilitasGrid');
-  if (fasGrid) {
-    fasGrid.innerHTML = db.fasilitas.map(f => `
-      <div class="card">
-        <span class="tag-chip">Sarpras</span>
-        <h4 style="color:var(--navy-900); margin-bottom:6px;">${f.nama}</h4>
-        <p style="font-size:0.88rem; color:var(--slate-600);">${f.ket}</p>
+  const fasEl = document.getElementById('fasilitasGrid');
+  if (fasEl) {
+    fasEl.innerHTML = db.fasilitas.map(f => `
+      <div class="ios-card stagger-item">
+        <span class="ios-badge ios-badge-indigo">Sarpras</span>
+        <h4 style="margin-bottom:6px;">${f.nama}</h4>
+        <p style="font-size:0.86rem; color:var(--ios-muted);">${f.ket}</p>
       </div>
     `).join('');
   }
 
   renderGuru(db.guru);
 
-  const ekskulGrid = document.getElementById('ekskulGrid');
-  if (ekskulGrid) {
-    ekskulGrid.innerHTML = db.ekskul.map(e => `
-      <div class="card">
-        <span class="tag-chip tag-green">${e.kategori}</span>
-        <h4 style="color:var(--navy-900); margin-bottom:6px;">${e.nama}</h4>
-        <p style="font-size:0.88rem; color:var(--slate-600); margin-bottom:12px;">${e.deskripsi}</p>
-        <div style="font-size:0.8rem; color:var(--slate-800); border-top:1px solid var(--slate-200); padding-top:10px;">
-          <div><strong>Jadwal:</strong> ${e.jadwal}</div>
-          <div><strong>Pembina:</strong> ${e.pembina}</div>
-        </div>
+  const ekskulEl = document.getElementById('ekskulGrid');
+  if (ekskulEl) {
+    ekskulEl.innerHTML = db.ekskul.map(e => `
+      <div class="ios-card stagger-item">
+        <span class="ios-badge ios-badge-green">${e.kategori}</span>
+        <h4 style="margin-bottom:6px;">${e.nama}</h4>
+        <p style="font-size:0.86rem; color:var(--ios-muted); margin-bottom:10px;">${e.deskripsi}</p>
+        <div style="font-size:0.78rem; color:var(--ios-ink);"><strong>Jadwal:</strong> ${e.jadwal} • <strong>Pembina:</strong> ${e.pembina}</div>
       </div>
     `).join('');
   }
@@ -96,40 +156,37 @@ function initPage(data) {
   renderPrestasi('Semua');
   renderAcara();
 
-  const pengumumanList = document.getElementById('pengumumanList');
-  if (pengumumanList) {
-    pengumumanList.innerHTML = db.pengumuman.map(p => `
-      <div class="card" style="border-left: 4px solid ${p.prioritas === 'Penting' ? 'var(--red-600)' : 'var(--blue-600)'};">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span class="tag-chip ${p.prioritas === 'Penting' ? 'tag-red' : ''}" style="margin:0;">${p.prioritas}</span>
-          <small style="color:var(--slate-600);">${p.tanggal}</small>
-        </div>
-        <h4 style="color:var(--navy-900); margin-bottom:6px;">${p.judul}</h4>
-        <p style="font-size:0.9rem; color:var(--slate-600);">${p.isi}</p>
+  const pgEl = document.getElementById('pengumumanList');
+  if (pgEl) {
+    pgEl.innerHTML = db.pengumuman.map(p => `
+      <div class="ios-card stagger-item">
+        <span class="ios-badge ${p.prioritas === 'Penting' ? 'ios-badge-red' : 'ios-badge-indigo'}">${p.prioritas} • ${p.tanggal}</span>
+        <h4 style="margin-bottom:6px;">${p.judul}</h4>
+        <p style="font-size:0.88rem; color:var(--ios-muted);">${p.isi}</p>
       </div>
     `).join('');
   }
 
-  const galeriGrid = document.getElementById('galeriGrid');
-  if (galeriGrid) {
-    galeriGrid.innerHTML = db.galeri.map(g => `
-      <div class="card" style="padding:14px;">
-        <img src="${g.url}" alt="${g.judul}" class="card-img" style="height:200px;">
-        <span class="tag-chip">${g.tipe} • ${g.tanggal}</span>
-        <h4 style="font-size:0.95rem; color:var(--navy-900);">${g.judul}</h4>
+  const glEl = document.getElementById('galeriGrid');
+  if (glEl) {
+    glEl.innerHTML = db.galeri.map(g => `
+      <div class="ios-card stagger-item" style="padding:14px;">
+        <img src="${g.url}" alt="${g.judul}" class="ios-card-img">
+        <span class="ios-badge">${g.tipe} • ${g.tanggal}</span>
+        <h4 style="font-size:0.94rem;">${g.judul}</h4>
       </div>
     `).join('');
   }
 
-  const unduhanList = document.getElementById('unduhanList');
-  if (unduhanList) {
-    unduhanList.innerHTML = db.unduhan.map(u => `
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+  const dlEl = document.getElementById('unduhanList');
+  if (dlEl) {
+    dlEl.innerHTML = db.unduhan.map(u => `
+      <div class="ios-row-capsule stagger-item">
         <div>
-          <h4 style="color:var(--navy-900);">${u.judul}</h4>
-          <small style="color:var(--slate-600);">${u.ukuran}</small>
+          <h4>${u.judul}</h4>
+          <small style="color:var(--ios-muted);">${u.ukuran}</small>
         </div>
-        <a href="${u.link}" target="_blank" class="btn btn-navy" style="padding:8px 16px; font-size:0.82rem;" onclick="if(this.getAttribute('href')==='#'){alert('Tautan file PDF dapat ditambahkan melalui Panel Admin (/admin).'); return false;}">Unduh Dokumen</a>
+        <a href="${u.link}" target="_blank" class="ios-btn ios-btn-primary ios-btn-sm" onclick="if(this.getAttribute('href')==='#'){alert('Tautan file bisa diatur di /admin.'); return false;}">Unduh</a>
       </div>
     `).join('');
   }
@@ -137,10 +194,10 @@ function initPage(data) {
   setText('ppdbTahun', 'Tahun Ajaran ' + s.ppdb.tahunAjaran);
   setText('ppdbKuota', s.ppdb.kuota);
   setText('ppdbJadwal', s.ppdb.jadwal);
-  const ppdbStatusBadge = document.getElementById('ppdbStatusBadge');
-  if (ppdbStatusBadge) {
-    ppdbStatusBadge.textContent = s.ppdb.aktif ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP';
-    ppdbStatusBadge.className = 'tag-chip ' + (s.ppdb.aktif ? 'tag-green' : 'tag-red');
+  const ppdbBadge = document.getElementById('ppdbStatusBadge');
+  if (ppdbBadge) {
+    ppdbBadge.textContent = s.ppdb.aktif ? 'PENDAFTARAN DIBUKA' : 'DITUTUP';
+    ppdbBadge.className = 'ios-badge ' + (s.ppdb.aktif ? 'ios-badge-green' : 'ios-badge-red');
   }
   const alurEl = document.getElementById('ppdbAlur');
   if (alurEl) alurEl.innerHTML = s.ppdb.alur.map(a => `<li style="margin-bottom:8px;">${a}</li>`).join('');
@@ -152,62 +209,67 @@ function initPage(data) {
   setText('kontakEmail', s.email);
   setText('kontakJam', s.jamLayanan);
   const waBtn = document.getElementById('waPanitiaBtn');
-  if (waBtn) waBtn.href = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Halo Admin SMPN 02 Nalumsari, saya ingin bertanya informasi sekolah/PPDB.')}`;
+  if (waBtn) waBtn.href = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Halo Admin SMPN 02 Nalumsari, saya ingin bertanya informasi PPDB.')}`;
   const mapsFrame = document.getElementById('mapsFrame');
   if (mapsFrame) mapsFrame.src = s.mapsEmbed;
+
+  const activeView = document.querySelector('.ios-tab-view.is-active');
+  assignStaggerIndexes(activeView);
 }
 
 function renderGuru(list) {
-  const guruGrid = document.getElementById('guruGrid');
-  if (!guruGrid) return;
-  guruGrid.innerHTML = list.map(g => `
-    <div class="card" style="text-align:center;">
-      <img src="${g.foto}" alt="${g.nama}" style="width:92px; height:92px; border-radius:50%; object-fit:cover; margin:0 auto 12px; border:3px solid var(--gold-500);">
-      <h4 style="color:var(--navy-900); font-size:0.98rem;">${g.nama}</h4>
-      <div style="color:var(--blue-600); font-weight:700; font-size:0.82rem; margin:4px 0;">${g.jabatan}</div>
-      <div style="color:var(--slate-600); font-size:0.8rem;">Mapel: ${g.mapel}</div>
+  const el = document.getElementById('guruGrid');
+  if (!el) return;
+  el.innerHTML = list.map(g => `
+    <div class="ios-card stagger-item" style="text-align:center;">
+      <img src="${g.foto}" alt="${g.nama}" style="width:84px; height:84px; border-radius:9999px; object-fit:cover; margin:0 auto 12px; box-shadow:0 8px 20px rgba(0,122,255,0.2);">
+      <h4 style="font-size:0.96rem;">${g.nama}</h4>
+      <div style="color:var(--ios-blue); font-weight:700; font-size:0.8rem; margin:3px 0;">${g.jabatan}</div>
+      <div style="color:var(--ios-muted); font-size:0.78rem;">Mapel: ${g.mapel}</div>
     </div>
   `).join('');
 }
 
 function renderPrestasi(filter) {
-  const tbody = document.getElementById('prestasiBody');
-  if (!tbody || !db) return;
-  const filtered = filter === 'Semua' ? db.prestasi : db.prestasi.filter(p => p.kategori === filter);
-  tbody.innerHTML = filtered.map((p, idx) => `
-    <tr>
-      <td>${idx + 1}</td>
-      <td><strong>${p.judul}</strong></td>
-      <td>${p.peraih}</td>
-      <td><span class="tag-chip ${p.kategori === 'Akademik' ? '' : 'tag-gold'}" style="margin:0;">${p.kategori}</span></td>
-      <td>${p.tingkat}</td>
-      <td>${p.tahun}</td>
-    </tr>
+  const el = document.getElementById('prestasiList');
+  if (!el || !db) return;
+  const rows = filter === 'Semua' ? db.prestasi : db.prestasi.filter(p => p.kategori === filter);
+  el.innerHTML = rows.map((p, idx) => `
+    <div class="ios-row-capsule stagger-item">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="ios-badge ios-badge-amber" style="margin:0;">#${idx + 1}</span>
+        <div>
+          <h4 style="font-size:0.98rem;">${p.judul}</h4>
+          <small style="color:var(--ios-muted);">${p.peraih} • ${p.tingkat}</small>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="ios-badge ${p.kategori === 'Akademik' ? '' : 'ios-badge-indigo'}" style="margin:0;">${p.kategori}</span>
+        <span class="ios-badge ios-badge-green" style="margin:0;">${p.tahun}</span>
+      </div>
+    </div>
   `).join('');
 }
 
 function renderAcara() {
-  const acaraGrid = document.getElementById('acaraGrid');
-  if (!acaraGrid || !db) return;
-  const published = db.acara.filter(a => a.status === 'Publish');
-  published.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+  const el = document.getElementById('acaraGrid');
+  if (!el || !db) return;
+  const items = db.acara.filter(a => a.status === 'Publish');
+  items.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
-  acaraGrid.innerHTML = published.map(a => `
-    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+  el.innerHTML = items.map(a => `
+    <div class="ios-card stagger-item" style="display:flex; flex-direction:column; justify-content:space-between;">
       <div>
-        <img src="${a.gambar}" alt="${a.judul}" class="card-img">
+        <img src="${a.gambar}" alt="${a.judul}" class="ios-card-img">
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-          ${a.pinned ? '<span class="tag-chip tag-gold" style="margin:0;">Disematkan</span>' : ''}
-          <span class="tag-chip" style="margin:0;">${a.kategori}</span>
-          <span style="font-size:0.78rem; color:var(--slate-600); align-self:center;">• ${a.tanggal}</span>
+          ${a.pinned ? '<span class="ios-badge ios-badge-amber" style="margin:0;">Disematkan</span>' : ''}
+          <span class="ios-badge" style="margin:0;">${a.kategori}</span>
+          <span style="font-size:0.76rem; color:var(--ios-muted); align-self:center;">${a.tanggal}</span>
         </div>
-        <h4 style="color:var(--navy-900); margin-bottom:8px; font-size:1.05rem;">${a.judul}</h4>
-        <p style="font-size:0.88rem; color:var(--slate-600); margin-bottom:14px;">${a.ringkasan}</p>
+        <h4 style="margin-bottom:6px; font-size:1.02rem;">${a.judul}</h4>
+        <p style="font-size:0.86rem; color:var(--ios-muted); margin-bottom:14px;">${a.ringkasan}</p>
       </div>
-      <div>
-        <div style="font-size:0.78rem; color:var(--slate-600); margin-bottom:12px;">Lokasi: ${a.lokasi}</div>
-        <button class="btn btn-navy" style="width:100%; padding:9px;" data-read-id="${a.id}">Baca Selengkapnya</button>
-      </div>
+      <button class="ios-btn ios-btn-primary" style="width:100%;" data-read-id="${a.id}">Baca Selengkapnya</button>
     </div>
   `).join('');
 
@@ -216,7 +278,7 @@ function renderAcara() {
       const item = db.acara.find(x => x.id === btn.dataset.readId);
       if (!item) return;
       document.getElementById('modalTitle').textContent = item.judul;
-      document.getElementById('modalMeta').textContent = `${item.kategori} • ${item.tanggal} • Lokasi: ${item.lokasi}`;
+      document.getElementById('modalMeta').textContent = `${item.kategori} • ${item.tanggal} • ${item.lokasi}`;
       document.getElementById('modalImg').src = item.gambar;
       document.getElementById('modalBody').textContent = item.isi;
       document.getElementById('detailModal').classList.add('open');
@@ -225,33 +287,48 @@ function renderAcara() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Render cached first for zero-lag, then sync latest from Firebase Firestore
-  initPage(store.loadLocal());
-  const latestData = await store.fetchAll();
-  initPage(latestData);
+  initMotionEngines();
 
-  const toggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-  if (toggle && navLinks) {
-    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-  }
+  // Dock tab navigation + liquid thumb
+  const dockButtons = document.querySelectorAll('.dock-item');
+  dockButtons.forEach(btn => {
+    btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
+  });
 
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const group = btn.dataset.group;
-      document.querySelectorAll(`.tab-btn[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
-      document.querySelectorAll(`.tab-panel[data-group="${group}"]`).forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const target = document.getElementById(btn.dataset.target);
-      if (target) target.classList.add('active');
+  document.querySelectorAll('[data-jump-tab]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchMainTab(el.dataset.jumpTab);
     });
   });
 
-  document.querySelectorAll('[data-prestasi-filter]').forEach(btn => {
+  requestAnimationFrame(() => {
+    const activeDock = document.querySelector('.dock-item.active');
+    updateDockThumb(activeDock);
+  });
+  window.addEventListener('resize', () => updateDockThumb(document.querySelector('.dock-item.active')));
+
+  // Segmented controls inside Profil & Publikasi
+  document.querySelectorAll('.seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-prestasi-filter]').forEach(b => b.classList.remove('active'));
+      const group = btn.dataset.segGroup;
+      document.querySelectorAll(`.seg-btn[data-seg-group="${group}"]`).forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`.sub-panel[data-seg-group="${group}"]`).forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      renderPrestasi(btn.dataset.prestasiFilter);
+      const target = document.getElementById(btn.dataset.segTarget);
+      if (target) {
+        target.classList.add('active');
+        assignStaggerIndexes(target);
+      }
+    });
+  });
+
+  // Prestasi filter
+  document.querySelectorAll('[data-pr-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-pr-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPrestasi(btn.dataset.prFilter);
     });
   });
 
@@ -259,45 +336,41 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (searchGuru) {
     searchGuru.addEventListener('input', (e) => {
       const q = e.target.value.toLowerCase();
-      const filtered = db.guru.filter(g =>
-        g.nama.toLowerCase().includes(q) ||
-        g.jabatan.toLowerCase().includes(q) ||
-        g.mapel.toLowerCase().includes(q)
-      );
-      renderGuru(filtered);
+      renderGuru(db.guru.filter(g =>
+        g.nama.toLowerCase().includes(q) || g.jabatan.toLowerCase().includes(q) || g.mapel.toLowerCase().includes(q)
+      ));
     });
   }
 
-  const closeModal = document.getElementById('closeModal');
-  if (closeModal) {
-    closeModal.addEventListener('click', () => document.getElementById('detailModal').classList.remove('open'));
-  }
+  document.getElementById('closeModal').addEventListener('click', () => {
+    document.getElementById('detailModal').classList.remove('open');
+  });
 
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-      try {
-        await store.addPesan({
-          id: 'msg-' + Date.now(),
-          nama: document.getElementById('msgNama').value,
-          kontak: document.getElementById('msgKontak').value,
-          subjek: document.getElementById('msgSubjek').value,
-          isi: document.getElementById('msgIsi').value,
-          tanggal: new Date().toLocaleString('id-ID'),
-          dibaca: false
-        });
-        alert('Terima kasih! Pesan Anda berhasil dikirim ke Admin SMPN 02 Nalumsari.');
-        contactForm.reset();
-      } catch (err) {
-        alert('Gagal mengirim pesan: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Pesan Sekarang';
-      }
-    });
-  }
+  document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+    try {
+      await store.addPesan({
+        id: 'msg-' + Date.now(),
+        nama: document.getElementById('msgNama').value,
+        kontak: document.getElementById('msgKontak').value,
+        subjek: document.getElementById('msgSubjek').value,
+        isi: document.getElementById('msgIsi').value,
+        tanggal: new Date().toLocaleString('id-ID'),
+        dibaca: false
+      });
+      alert('Pesan berhasil dikirim ke Admin SMPN 02 Nalumsari!');
+      e.target.reset();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Kirim Pesan Sekarang';
+    }
+  });
+
+  // Render cached immediately + sync Firebase
+  renderAll(store.loadLocal());
+  const cloudData = await store.fetchAll();
+  renderAll(cloudData);
 });
