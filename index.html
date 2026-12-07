@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMP Negeri 02 Nalumsari — Portal Resmi Sekolah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div id="ppdbBanner" class="ppdb-banner">
+    <span id="ppdbBannerText">PPDB SMPN 02 Nalumsari Telah Dibuka!</span>
+    <a href="#ppdb">Lihat Info PPDB</a>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#beranda" class="brand">
+        <div class="brand-logo">02</div>
+        <div class="brand-text">
+          <h1 id="navSchoolName">SMP Negeri 02 Nalumsari</h1>
+          <span>Kabupaten Jepara • Jawa Tengah</span>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#akademik">Akademik</a></li>
+        <li><a href="#kesiswaan">Kesiswaan & Ekskul</a></li>
+        <li><a href="#prestasi">Prestasi</a></li>
+        <li><a href="#publikasi">Acara & Publikasi</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+        <li><a href="#ppdb" class="nav-cta">Info PPDB</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="beranda" class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="badge-pill">Portal Resmi Sekolah Penggerak & Berkarakter</div>
+        <h2 id="heroTagline">Unggul dalam Prestasi, Santun dalam Budi Pekerti</h2>
+        <p id="heroDesc">Mewujudkan generasi pelajar Pancasila yang cerdas, berkarakter, dan adaptif di Kecamatan Nalumsari, Kabupaten Jepara.</p>
+        <div class="hero-actions">
+          <a href="#ppdb" class="btn btn-primary">Informasi PPDB</a>
+          <a href="#publikasi" class="btn btn-outline">Agenda & Acara Terkini</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-img-placeholder">
+          <img id="heroImg" src="" alt="Lingkungan SMPN 02 Nalumsari">
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem;">
+          <span><strong>NPSN:</strong> <span id="profilNpsn">20318345</span></span>
+          <span class="tag-chip tag-gold" style="margin:0;">Akreditasi <span id="profilAkreditasi">A</span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats-wrapper">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num" id="statSiswa">648</div>
+        <div class="stat-label">Peserta Didik Aktif</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statGuru">42</div>
+        <div class="stat-label">Guru & Tenaga Kependidikan</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statEkskul">16</div>
+        <div class="stat-label">Ekstrakurikuler & Pembinaan</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statAkreditasi">A</div>
+        <div class="stat-label">Akreditasi Sekolah</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="kepsek-box">
+      <img id="kepsekFoto" class="kepsek-photo" src="" alt="Kepala Sekolah SMPN 02 Nalumsari">
+      <div>
+        <span class="section-tag">Sambutan Kepala Sekolah</span>
+        <h3 style="font-size:1.5rem; color:var(--navy-900); margin-bottom:4px;" id="kepsekNama">Drs. H. Ahmad Sudrajat, M.Pd.</h3>
+        <div style="font-size:0.82rem; color:var(--slate-600); margin-bottom:14px;" id="kepsekNip">NIP. -</div>
+        <p style="font-weight:600; color:var(--navy-800); margin-bottom:14px;" id="kepsekSingkat"></p>
+        <div id="kepsekLengkap" style="font-size:0.92rem; color:var(--slate-600);"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="profil" class="section-alt">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Profil Instansi</span>
+        <h3>Mengenal SMP Negeri 02 Nalumsari</h3>
+        <p>Identitas, arah kebijakan pendidikan, sumber daya manusia, serta sarana prasarana penunjang pembelajaran.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-group="profil" data-target="tab-visimisi">Visi, Misi & Sejarah</button>
+        <button class="tab-btn" data-group="profil" data-target="tab-guru">Direktori Guru & Staf</button>
+        <button class="tab-btn" data-group="profil" data-target="tab-sarpras">Sarana & Prasarana</button>
+        <button class="tab-btn" data-group="profil" data-target="tab-tatib">Tata Tertib & Budaya</button>
+      </div>
+
+      <div id="tab-visimisi" class="tab-panel active" data-group="profil">
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag-chip tag-gold">Visi Sekolah</span>
+            <p style="font-size:1.05rem; font-weight:700; color:var(--navy-900); margin-bottom:18px;" id="profilVisi"></p>
+            <span class="tag-chip">Misi Sekolah</span>
+            <ol id="profilMisi" style="padding-left:20px; font-size:0.92rem; color:var(--slate-600);"></ol>
+          </div>
+          <div class="card">
+            <span class="tag-chip">Sejarah & Identitas</span>
+            <p id="profilSejarah" style="font-size:0.94rem; color:var(--slate-600); margin-bottom:18px;"></p>
+            <div style="background:var(--slate-100); padding:16px; border-radius:10px; font-size:0.88rem;">
+              <div style="margin-bottom:6px;"><strong>Nama Resmi:</strong> SMP Negeri 02 Nalumsari</div>
+              <div style="margin-bottom:6px;"><strong>Status:</strong> Sekolah Negeri (Kemendikdasmen)</div>
+              <div><strong>Alamat:</strong> <span id="profilAlamat"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-guru" class="tab-panel" data-group="profil">
+        <div style="max-width:420px; margin:0 auto 24px;">
+          <input type="text" id="searchGuru" class="form-control" placeholder="Cari nama guru, jabatan, atau mata pelajaran...">
+        </div>
+        <div class="grid-3" id="guruGrid"></div>
+      </div>
+
+      <div id="tab-sarpras" class="tab-panel" data-group="profil">
+        <div class="grid-3" id="fasilitasGrid"></div>
+      </div>
+
+      <div id="tab-tatib" class="tab-panel" data-group="profil">
+        <div class="grid-2" id="profilTatib"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="akademik" class="section">
+    <div class="section-header">
+      <span class="section-tag">Akademik & Kurikulum</span>
+      <h3>Pembelajaran Aktif & Berdiferensiasi</h3>
+      <p>Penerapan Kurikulum Merdeka yang berpusat pada pengembangan kompetensi literasi, numerasi, dan karakter siswa.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag-chip">Kurikulum Merdeka</span>
+        <h4>Pembelajaran Intrakurikuler</h4>
+        <p style="font-size:0.9rem; color:var(--slate-600); margin-top:8px;">Mencakup Pendidikan Agama, Pendidikan Pancasila, Bahasa Indonesia, Matematika, IPA, IPS, Bahasa Inggris, PJOK, Informatika, Seni Budaya, dan Muatan Lokal Bahasa Jawa.</p>
+      </div>
+      <div class="card">
+        <span class="tag-chip tag-gold">Kokurikuler (P5)</span>
+        <h4>Projek Penguatan Profil Pelajar Pancasila</h4>
+        <p style="font-size:0.9rem; color:var(--slate-600); margin-top:8px;">Pembelajaran berbasis projek lintas disiplin ilmu dengan tema Kearifan Lokal Jepara, Gaya Hidup Berkelanjutan, Kewirausahaan, dan Bangunlah Jiwa Raganya.</p>
+      </div>
+      <div class="card">
+        <span class="tag-chip tag-green">Program Unggulan</span>
+        <h4>Literasi Digital & Bimbingan OSN</h4>
+        <p style="font-size:0.9rem; color:var(--slate-600); margin-top:8px;">Pembiasaan literasi 15 menit sebelum KBM, kelas pembinaan Olimpiade Sains Nasional, serta asesmen berbasis komputer.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="kesiswaan" class="section-alt">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Kesiswaan & Pengembangan Bakat</span>
+        <h3>OSIS, Layanan BK & Ekstrakurikuler</h3>
+        <p>Wadah penyaluran minat, bakat, kepemimpinan, dan kreativitas peserta didik SMP Negeri 02 Nalumsari.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card" style="background:var(--navy-900); color:var(--white);">
+          <span class="tag-chip tag-gold">Kepemimpinan Siswa</span>
+          <h4 style="font-size:1.2rem; margin-bottom:8px;">OSIS & Majelis Perwakilan Kelas (MPK)</h4>
+          <p style="font-size:0.9rem; color:#cbd5e1;">Melatih jiwa kepemimpinan, organisasi, dan tanggung jawab siswa melalui pengelolaan berbagai event sekolah seperti LDKS, Class Meeting, dan Peringatan Hari Besar.</p>
+        </div>
+        <div class="card">
+          <span class="tag-chip">Pendampingan Siswa</span>
+          <h4 style="font-size:1.2rem; color:var(--navy-900); margin-bottom:8px;">Layanan Bimbingan & Konseling (BK)</h4>
+          <p style="font-size:0.9rem; color:var(--slate-600);">Pendampingan perkembangan pribadi, sosial, belajar, serta perencanaan studi lanjut ke jenjang SMA/SMK/MA bagi seluruh siswa.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" id="ekskulGrid"></div>
+    </section>
+  </div>
+
+  <section id="prestasi" class="section">
+    <div class="section-header">
+      <span class="section-tag">Rekam Jejak Juara</span>
+      <h3>Prestasi Peserta Didik</h3>
+      <p>Capaian membanggakan siswa-siswi SMP Negeri 02 Nalumsari di bidang akademik maupun non-akademik.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-prestasi-filter="Semua">Semua Prestasi</button>
+      <button class="tab-btn" data-prestasi-filter="Akademik">Akademik</button>
+      <button class="tab-btn" data-prestasi-filter="Non-Akademik">Non-Akademik</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Kejuaraan / Lomba</th>
+            <th>Peraih Prestasi</th>
+            <th>Bidang</th>
+            <th>Tingkat</th>
+            <th>Tahun</th>
+          </tr>
+        </thead>
+        <tbody id="prestasiBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="publikasi" class="section-alt">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Informasi & Publikasi</span>
+        <h3>Acara Terkini, Pengumuman & Galeri</h3>
+        <p>Kabar terbaru kegiatan sekolah, edaran resmi, dokumentasi foto, serta pusat unduhan dokumen.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-group="pub" data-target="tab-acara">Acara & Berita Terkini</button>
+        <button class="tab-btn" data-group="pub" data-target="tab-pengumuman">Pengumuman Resmi</button>
+        <button class="tab-btn" data-group="pub" data-target="tab-galeri">Galeri Kegiatan</button>
+        <button class="tab-btn" data-group="pub" data-target="tab-unduhan">Pusat Unduhan</button>
+      </div>
+
+      <div id="tab-acara" class="tab-panel active" data-group="pub">
+        <div class="grid-3" id="acaraGrid"></div>
+      </div>
+
+      <div id="tab-pengumuman" class="tab-panel" data-group="pub">
+        <div class="grid-2" id="pengumumanList"></div>
+      </div>
+
+      <div id="tab-galeri" class="tab-panel" data-group="pub">
+        <div class="grid-3" id="galeriGrid"></div>
+      </div>
+
+      <div id="tab-unduhan" class="tab-panel" data-group="pub">
+        <div class="grid-2" id="unduhanList"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="ppdb" class="section">
+    <div class="section-header">
+      <span class="section-tag">Penerimaan Peserta Didik Baru</span>
+      <h3>Informasi PPDB SMPN 02 Nalumsari</h3>
+      <p id="ppdbTahun">Tahun Ajaran 2026/2027</p>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg, var(--navy-900), var(--navy-700)); color:var(--white); margin-bottom:28px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span id="ppdbStatusBadge" class="tag-chip tag-green">PENDAFTARAN DIBUKA</span>
+          <h4 style="font-size:1.35rem; margin-bottom:6px;">Daya Tampung: <span id="ppdbKuota">224 Siswa</span></h4>
+          <p style="color:#cbd5e1; font-size:0.92rem;" id="ppdbJadwal"></p>
+        </div>
+        <a id="waPanitiaBtn" href="#kontak" target="_blank" class="btn btn-primary">Hubungi Panitia PPDB (WA)</a>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag-chip">Tahapan Seleksi</span>
+        <h4 style="color:var(--navy-900); margin-bottom:12px;">Alur Pendaftaran PPDB</h4>
+        <ol id="ppdbAlur" style="padding-left:20px; font-size:0.92rem; color:var(--slate-600);"></ol>
+      </div>
+      <div class="card">
+        <span class="tag-chip tag-gold">Berkas Wajib</span>
+        <h4 style="color:var(--navy-900); margin-bottom:12px;">Persyaratan Dokumen (Zonasi, Prestasi, Afirmasi, Mutasi)</h4>
+        <ul id="ppdbSyarat" style="padding-left:20px; font-size:0.92rem; color:var(--slate-600);"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div id="kontak" class="section-alt">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Hubungi Kami</span>
+        <h3>Kontak, Lokasi & Buku Tamu</h3>
+        <p>Silakan hubungi sekretariat sekolah atau kirimkan pertanyaan/saran melalui formulir di bawah ini.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4 style="color:var(--navy-900); margin-bottom:14px;">Informasi Sekretariat</h4>
+          <p style="font-size:0.9rem; margin-bottom:10px;"><strong>Alamat:</strong> <span id="kontakAlamat"></span></p>
+          <p style="font-size:0.9rem; margin-bottom:10px;"><strong>Telepon:</strong> <span id="kontakTelp"></span></p>
+          <p style="font-size:0.9rem; margin-bottom:10px;"><strong>Email:</strong> <span id="kontakEmail"></span></p>
+          <p style="font-size:0.9rem; margin-bottom:18px;"><strong>Jam Layanan:</strong> <span id="kontakJam"></span></p>
+          <iframe id="mapsFrame" title="Peta Lokasi SMPN 02 Nalumsari" width="100%" height="230" style="border:0; border-radius:10px;" loading="lazy"></iframe>
+        </div>
+
+        <div class="card">
+          <h4 style="color:var(--navy-900); margin-bottom:14px;">Kirim Pesan ke Admin Sekolah</h4>
+          <form id="contactForm">
+            <div class="form-group">
+              <label>Nama Lengkap</label>
+              <input type="text" id="msgNama" class="form-control" required placeholder="Contoh: Budi Santoso (Orang Tua Siswa)">
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp / Email</label>
+              <input type="text" id="msgKontak" class="form-control" required placeholder="0812xxxxxxxx">
+            </div>
+            <div class="form-group">
+              <label>Perihal / Subjek</label>
+              <input type="text" id="msgSubjek" class="form-control" required placeholder="Informasi PPDB / Legalisir / Lainnya">
+            </div>
+            <div class="form-group">
+              <label>Isi Pesan</label>
+              <textarea id="msgIsi" rows="4" class="form-control" required placeholder="Tuliskan pertanyaan atau pesan Anda..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-navy" style="width:100%;">Kirim Pesan Sekarang</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button id="closeModal" class="modal-close">✕</button>
+      <img id="modalImg" src="" alt="" style="width:100%; height:240px; object-fit:cover; border-radius:10px; margin-bottom:16px;">
+      <div id="modalMeta" style="font-size:0.82rem; color:var(--blue-600); font-weight:700; margin-bottom:6px;"></div>
+      <h3 id="modalTitle" style="color:var(--navy-900); margin-bottom:14px;"></h3>
+      <p id="modalBody" style="color:var(--slate-600); font-size:0.95rem; line-height:1.7;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>SMP Negeri 02 Nalumsari</h4>
+        <p style="font-size:0.88rem; line-height:1.6;">Lembaga pendidikan menengah pertama negeri di Kecamatan Nalumsari, Kabupaten Jepara yang berkomitmen mencetak generasi unggul dan berkarakter.</p>
+      </div>
+      <div>
+        <h4>Tautan Cepat</h4>
+        <ul>
+          <li><a href="#profil">Profil & Visi Misi</a></li>
+          <li><a href="#akademik">Kurikulum Merdeka</a></li>
+          <li><a href="#kesiswaan">Ekstrakurikuler</a></li>
+          <li><a href="#prestasi">Prestasi Siswa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Layanan Publik</h4>
+        <ul>
+          <li><a href="#publikasi">Acara & Berita Terkini</a></li>
+          <li><a href="#publikasi">Pengumuman Sekolah</a></li>
+          <li><a href="#ppdb">Informasi PPDB</a></li>
+          <li><a href="#kontak">Kontak & Lokasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Akses Pengelola</h4>
+        <ul>
+          <li><a href="/admin">Login Panel Admin (/admin)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SMP Negeri 02 Nalumsari. Hak Cipta Dilindungi.</span>
+      <span>Dikelola oleh Tim IT & Publikasi SMPN 02 Nalumsari</span>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
