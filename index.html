@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SMP Negeri 02 Nalumsari — iOS Portal Sekolah</title>
+  <title>SMP Negeri 02 Nalumsari — Portal Resmi Sekolah</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
@@ -11,7 +11,6 @@
 </head>
 <body>
 
-  <!-- Floating Ambient Orbs -->
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
   <div class="ambient-orb orb-3"></div>
@@ -25,25 +24,24 @@
     </div>
   </div>
 
-  <!-- Sticky iOS Liquid Glass Header -->
+  <!-- Public iOS Header -->
   <header class="ios-header">
     <div class="ios-header-glass">
-      <a href="#beranda" class="brand-ios" data-jump-tab="tab-beranda">
+      <button type="button" class="brand-ios" data-jump-tab="tab-beranda">
         <div class="brand-squircle">02</div>
         <div class="brand-meta">
           <h1 id="navSchoolName">SMP Negeri 02 Nalumsari</h1>
-          <span>Kabupaten Jepara • iOS Liquid Glass Portal</span>
+          <span>Kabupaten Jepara • Portal Resmi Sekolah</span>
         </div>
-      </a>
+      </button>
       <div class="header-quick-pills">
-        <button class="quick-pill" data-jump-tab="tab-ppdb">PPDB</button>
-        <button class="quick-pill" data-jump-tab="tab-kontak">Kontak</button>
-        <a href="/admin" class="quick-pill" style="color:var(--ios-blue);">Admin (/admin)</a>
+        <button type="button" class="quick-pill" data-jump-tab="tab-profil">Profil</button>
+        <button type="button" class="quick-pill" data-jump-tab="tab-ppdb">PPDB</button>
+        <button type="button" class="quick-pill" data-jump-tab="tab-kontak">Kontak</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Stage with Distinct UI per Tab -->
   <main class="ios-main-stage">
 
     <!-- TAB 1: BERANDA -->
@@ -54,8 +52,8 @@
           <h2 id="heroTagline">Unggul dalam Prestasi, Santun dalam Budi Pekerti</h2>
           <p id="heroDesc" style="color:var(--ios-muted); margin-bottom:22px; font-size:0.98rem;"></p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button class="ios-btn ios-btn-primary" data-jump-tab="tab-ppdb">Informasi PPDB</button>
-            <button class="ios-btn ios-btn-glass" data-jump-tab="tab-acara">Acara & Publikasi</button>
+            <button type="button" class="ios-btn ios-btn-primary" data-jump-tab="tab-ppdb">Informasi PPDB</button>
+            <button type="button" class="ios-btn ios-btn-glass" data-jump-tab="tab-acara">Acara & Publikasi</button>
           </div>
         </div>
         <div class="hero-visual-capsule stagger-item floating-slow">
@@ -97,7 +95,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: PROFIL (Segmented UI: Visi Misi, Guru, Sarpras, Tata Tertib) -->
+    <!-- TAB 2: PROFIL -->
     <section id="tab-profil" class="ios-tab-view">
       <div class="section-heading stagger-item">
         <span class="ios-badge">Profil Sekolah</span>
@@ -107,10 +105,10 @@
 
       <div class="seg-wrap stagger-item">
         <div class="ios-segmented">
-          <button class="seg-btn active" data-seg-group="prof" data-seg-target="sub-visi">Visi, Misi & Sejarah</button>
-          <button class="seg-btn" data-seg-group="prof" data-seg-target="sub-guru">Direktori Guru</button>
-          <button class="seg-btn" data-seg-group="prof" data-seg-target="sub-sarpras">Sarana Prasarana</button>
-          <button class="seg-btn" data-seg-group="prof" data-seg-target="sub-tatib">Tata Tertib</button>
+          <button type="button" class="seg-btn active" data-seg-group="prof" data-seg-target="sub-visi">Visi, Misi & Sejarah</button>
+          <button type="button" class="seg-btn" data-seg-group="prof" data-seg-target="sub-guru">Direktori Guru</button>
+          <button type="button" class="seg-btn" data-seg-group="prof" data-seg-target="sub-sarpras">Sarana Prasarana</button>
+          <button type="button" class="seg-btn" data-seg-group="prof" data-seg-target="sub-tatib">Tata Tertib</button>
         </div>
       </div>
 
@@ -146,7 +144,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: AKADEMIK & EKSKUL (Spotlight + Ekskul Pills) -->
+    <!-- TAB 3: AKADEMIK -->
     <section id="tab-akademik" class="ios-tab-view">
       <div class="spotlight-banner stagger-item">
         <span class="ios-badge ios-badge-green">Kurikulum Merdeka & P5</span>
@@ -176,7 +174,7 @@
       <div class="grid-3" id="ekskulGrid"></div>
     </section>
 
-    <!-- TAB 4: PRESTASI (iOS Floating Pill Rows + Filter Capsules) -->
+    <!-- TAB 4: PRESTASI -->
     <section id="tab-prestasi" class="ios-tab-view">
       <div class="section-heading stagger-item">
         <span class="ios-badge ios-badge-amber">Jejak Juara</span>
@@ -186,16 +184,16 @@
 
       <div class="seg-wrap stagger-item">
         <div class="ios-segmented">
-          <button class="seg-btn active" data-pr-filter="Semua">Semua</button>
-          <button class="seg-btn" data-pr-filter="Akademik">Akademik</button>
-          <button class="seg-btn" data-pr-filter="Non-Akademik">Non-Akademik</button>
+          <button type="button" class="seg-btn active" data-pr-filter="Semua">Semua</button>
+          <button type="button" class="seg-btn" data-pr-filter="Akademik">Akademik</button>
+          <button type="button" class="seg-btn" data-pr-filter="Non-Akademik">Non-Akademik</button>
         </div>
       </div>
 
       <div id="prestasiList" class="ios-list-stack"></div>
     </section>
 
-    <!-- TAB 5: ACARA & PUBLIKASI (Acara, Pengumuman, Galeri, Unduhan) -->
+    <!-- TAB 5: ACARA & PUBLIKASI -->
     <section id="tab-acara" class="ios-tab-view">
       <div class="section-heading stagger-item">
         <span class="ios-badge">Publikasi Sekolah</span>
@@ -204,10 +202,10 @@
 
       <div class="seg-wrap stagger-item">
         <div class="ios-segmented">
-          <button class="seg-btn active" data-seg-group="pub" data-seg-target="sub-acara">Acara & Berita</button>
-          <button class="seg-btn" data-seg-group="pub" data-seg-target="sub-pengumuman">Pengumuman</button>
-          <button class="seg-btn" data-seg-group="pub" data-seg-target="sub-galeri">Galeri Foto</button>
-          <button class="seg-btn" data-seg-group="pub" data-seg-target="sub-unduhan">Unduhan</button>
+          <button type="button" class="seg-btn active" data-seg-group="pub" data-seg-target="sub-acara">Acara & Berita</button>
+          <button type="button" class="seg-btn" data-seg-group="pub" data-seg-target="sub-pengumuman">Pengumuman</button>
+          <button type="button" class="seg-btn" data-seg-group="pub" data-seg-target="sub-galeri">Galeri Foto</button>
+          <button type="button" class="seg-btn" data-seg-group="pub" data-seg-target="sub-unduhan">Unduhan</button>
         </div>
       </div>
 
@@ -276,7 +274,7 @@
         </div>
 
         <div class="ios-card stagger-item">
-          <h3 style="margin-bottom:12px;">Kirim Pesan ke Admin</h3>
+          <h3 style="margin-bottom:12px;">Kirim Pesan ke Sekolah</h3>
           <form id="contactForm">
             <div class="form-field"><label>Nama Lengkap</label><input type="text" id="msgNama" class="ios-input" required></div>
             <div class="form-field"><label>No. WhatsApp / Email</label><input type="text" id="msgKontak" class="ios-input" required></div>
@@ -289,7 +287,7 @@
     </section>
 
     <div class="ios-footer-note">
-      © 2026 SMP Negeri 02 Nalumsari • <a href="/admin">Buka Panel Admin (/admin)</a>
+      © 2026 SMP Negeri 02 Nalumsari • Kecamatan Nalumsari, Kabupaten Jepara
     </div>
   </main>
 
@@ -297,20 +295,19 @@
   <nav class="ios-dock-wrapper" aria-label="Navigasi iOS Dock">
     <div class="ios-dock" id="iosDock">
       <div id="dockLiquidThumb" class="dock-liquid-thumb"></div>
-      <button class="dock-item active" data-tab="tab-beranda">Beranda</button>
-      <button class="dock-item" data-tab="tab-profil">Profil</button>
-      <button class="dock-item" data-tab="tab-akademik">Akademik</button>
-      <button class="dock-item" data-tab="tab-prestasi">Prestasi</button>
-      <button class="dock-item" data-tab="tab-acara">Acara</button>
-      <button class="dock-item" data-tab="tab-ppdb">PPDB</button>
-      <button class="dock-item" data-tab="tab-kontak">Kontak</button>
+      <button type="button" class="dock-item active" data-tab="tab-beranda">Beranda</button>
+      <button type="button" class="dock-item" data-tab="tab-profil">Profil</button>
+      <button type="button" class="dock-item" data-tab="tab-akademik">Akademik</button>
+      <button type="button" class="dock-item" data-tab="tab-prestasi">Prestasi</button>
+      <button type="button" class="dock-item" data-tab="tab-acara">Acara</button>
+      <button type="button" class="dock-item" data-tab="tab-ppdb">PPDB</button>
+      <button type="button" class="dock-item" data-tab="tab-kontak">Kontak</button>
     </div>
   </nav>
 
-  <!-- Detail Modal -->
   <div id="detailModal" class="ios-modal-backdrop">
     <div class="ios-modal-sheet">
-      <button id="closeModal" class="ios-close-btn">✕</button>
+      <button type="button" id="closeModal" class="ios-close-btn">✕</button>
       <img id="modalImg" src="" alt="" style="width:100%; height:220px; object-fit:cover; border-radius:var(--r-md); margin-bottom:14px;">
       <div id="modalMeta" class="ios-badge"></div>
       <h3 id="modalTitle" style="font-size:1.3rem; margin-bottom:10px;"></h3>
