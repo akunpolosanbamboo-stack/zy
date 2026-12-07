@@ -1,12 +1,10 @@
 /* ============================================================================
-   SMPN 02 NALUMSARI — iOS LIQUID GLASS & MOTION SYSTEM (NO BOXY UI)
+   SMPN 02 NALUMSARI — PUBLIC iOS LIQUID GLASS & MOTION SYSTEM
    ============================================================================ */
 :root {
   --ios-bg: #f2f2f7;
-  --ios-bg-2: #e5e5ea;
   --ios-surface: rgba(255, 255, 255, 0.72);
-  --ios-surface-strong: rgba(255, 255, 255, 0.88);
-  --ios-glass-dark: rgba(15, 23, 42, 0.68);
+  --ios-surface-strong: rgba(255, 255, 255, 0.9);
   --ios-ink: #0f172a;
   --ios-muted: #64748b;
   --ios-blue: #007aff;
@@ -15,17 +13,14 @@
   --ios-green: #34c759;
   --ios-amber: #ff9f0a;
   --ios-red: #ff3b30;
-  --ios-border: rgba(255, 255, 255, 0.65);
-  --ios-hairline: rgba(15, 23, 42, 0.06);
+  --ios-border: rgba(255, 255, 255, 0.68);
 
-  /* iOS Continuous Squircle / Pill Radii (Zero sharp/square boxes) */
   --r-pill: 9999px;
   --r-xl: 36px;
   --r-lg: 28px;
   --r-md: 22px;
   --r-sm: 16px;
 
-  /* iOS Spring & Fluid Curves */
   --spring: cubic-bezier(0.22, 1.35, 0.36, 1);
   --spring-soft: cubic-bezier(0.25, 1.15, 0.35, 1);
   --fluid: cubic-bezier(0.32, 0.72, 0, 1);
@@ -56,8 +51,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Plus Jakarta Sans', sans-serif;
   color: var(--ios-ink);
   background:
-    radial-gradient(circle at 12% 8%, rgba(0, 122, 255, 0.12), transparent 38%),
-    radial-gradient(circle at 88% 14%, rgba(88, 86, 214, 0.12), transparent 40%),
+    radial-gradient(circle at 12% 8%, rgba(0, 122, 255, 0.13), transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(88, 86, 214, 0.13), transparent 40%),
     radial-gradient(circle at 50% 85%, rgba(48, 176, 199, 0.11), transparent 45%),
     var(--ios-bg);
   min-height: 100vh;
@@ -65,7 +60,7 @@ body {
   line-height: 1.55;
 }
 
-/* Floating Ambient Orbs (iOS Mesh Aura) */
+/* Floating Ambient Orbs */
 .ambient-orb {
   position: fixed;
   border-radius: var(--r-pill);
@@ -75,29 +70,9 @@ body {
   opacity: 0.55;
   animation: iosFloatOrb 11s ease-in-out infinite alternate;
 }
-.orb-1 {
-  width: 340px;
-  height: 340px;
-  top: 8%;
-  left: -80px;
-  background: rgba(0, 122, 255, 0.22);
-}
-.orb-2 {
-  width: 380px;
-  height: 380px;
-  top: 38%;
-  right: -100px;
-  background: rgba(88, 86, 214, 0.2);
-  animation-delay: -3.5s;
-}
-.orb-3 {
-  width: 300px;
-  height: 300px;
-  bottom: 6%;
-  left: 25%;
-  background: rgba(48, 176, 199, 0.2);
-  animation-delay: -7s;
-}
+.orb-1 { width: 340px; height: 340px; top: 8%; left: -80px; background: rgba(0, 122, 255, 0.22); }
+.orb-2 { width: 380px; height: 380px; top: 38%; right: -100px; background: rgba(88, 86, 214, 0.2); animation-delay: -3.5s; }
+.orb-3 { width: 300px; height: 300px; bottom: 6%; left: 25%; background: rgba(48, 176, 199, 0.2); animation-delay: -7s; }
 
 @keyframes iosFloatOrb {
   0% { transform: translate3d(0, 0, 0) scale(1); }
@@ -110,11 +85,9 @@ body {
   50% { transform: translateY(-8px); }
 }
 
-.floating-slow {
-  animation: iosFloating 5.2s var(--spring-soft) infinite;
-}
+.floating-slow { animation: iosFloating 5.2s var(--spring-soft) infinite; }
 
-/* Top Floating Liquid Glass PPDB Pill */
+/* Top Floating PPDB Pill */
 .ppdb-float-wrap {
   position: relative;
   z-index: 20;
@@ -138,25 +111,11 @@ body {
   max-width: 100%;
   transition: transform 0.45s var(--spring), box-shadow 0.45s var(--fluid);
 }
-.ppdb-pill-bar:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: var(--shadow-float);
-}
-.ppdb-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: var(--r-pill);
-  background: var(--ios-green);
-  box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.22);
-  flex-shrink: 0;
-}
-.ppdb-pill-text {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ios-ink);
-}
+.ppdb-pill-bar:hover { transform: translateY(-2px) scale(1.01); box-shadow: var(--shadow-float); }
+.ppdb-dot { width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--ios-green); box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.22); flex-shrink: 0; }
+.ppdb-pill-text { font-size: 0.84rem; font-weight: 600; color: var(--ios-ink); }
 
-/* iOS Liquid Glass Top Header */
+/* Public iOS Top Header */
 .ios-header {
   position: sticky;
   top: 10px;
@@ -180,14 +139,7 @@ body {
   gap: 12px;
 }
 
-.brand-ios {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--ios-ink);
-}
-
+.brand-ios { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ios-ink); border: none; background: transparent; cursor: pointer; text-align: left; }
 .brand-squircle {
   width: 42px;
   height: 42px;
@@ -201,29 +153,13 @@ body {
   font-size: 1rem;
   box-shadow: 0 8px 18px rgba(0, 122, 255, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
   transition: transform 0.5s var(--spring);
+  flex-shrink: 0;
 }
-.brand-ios:hover .brand-squircle {
-  transform: scale(1.08) rotate(-4deg);
-}
+.brand-ios:hover .brand-squircle { transform: scale(1.08) rotate(-4deg); }
+.brand-meta h1 { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.brand-meta span { font-size: 0.72rem; color: var(--ios-muted); font-weight: 500; }
 
-.brand-meta h1 {
-  font-size: 0.98rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.brand-meta span {
-  font-size: 0.72rem;
-  color: var(--ios-muted);
-  font-weight: 500;
-}
-
-/* Desktop Quick Pills in Header */
-.header-quick-pills {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+.header-quick-pills { display: flex; align-items: center; gap: 6px; }
 .quick-pill {
   text-decoration: none;
   color: var(--ios-ink);
@@ -231,19 +167,15 @@ body {
   font-weight: 600;
   padding: 7px 14px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  font-family: inherit;
   transition: all 0.38s var(--spring);
 }
-.quick-pill:hover {
-  background: rgba(255, 255, 255, 0.92);
-  transform: translateY(-2px) scale(1.03);
-  color: var(--ios-blue);
-}
+.quick-pill:hover { background: rgba(255, 255, 255, 0.95); transform: translateY(-2px) scale(1.03); color: var(--ios-blue); }
 
-/* ============================================================================
-   iOS DOCK LIQUID GLASS NAVBAR (PER-TAB DISTINCT UI)
-   ============================================================================ */
+/* iOS Dock Liquid Glass Navbar */
 .ios-dock-wrapper {
   position: fixed;
   bottom: 18px;
@@ -260,20 +192,16 @@ body {
   gap: 6px;
   padding: 8px 10px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: saturate(210%) blur(30px);
   -webkit-backdrop-filter: saturate(210%) blur(30px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow:
-    0 22px 48px -12px rgba(15, 23, 42, 0.22),
-    0 6px 18px -4px rgba(0, 122, 255, 0.12),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.22), 0 6px 18px -4px rgba(0, 122, 255, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
   overflow-x: auto;
   scrollbar-width: none;
 }
 .ios-dock::-webkit-scrollbar { display: none; }
 
-/* Liquid Glass Active Indicator Gliding Pill */
 .dock-liquid-thumb {
   position: absolute;
   top: 8px;
@@ -282,14 +210,9 @@ body {
   border-radius: var(--r-pill);
   background: linear-gradient(135deg, rgba(0, 122, 255, 0.16), rgba(88, 86, 214, 0.16));
   border: 1px solid rgba(0, 122, 255, 0.25);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    0 4px 12px rgba(0, 122, 255, 0.14);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 122, 255, 0.14);
   pointer-events: none;
-  transition:
-    transform 0.55s var(--spring),
-    width 0.55s var(--spring),
-    opacity 0.25s ease;
+  transition: transform 0.55s var(--spring), width 0.55s var(--spring);
   z-index: 0;
 }
 
@@ -309,70 +232,29 @@ body {
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  transition:
-    transform 0.42s var(--spring),
-    color 0.25s ease;
+  transition: transform 0.42s var(--spring), color 0.25s ease;
 }
+.dock-item:hover { transform: translateY(-4px) scale(1.06); color: var(--ios-ink); }
+.dock-item:active { transform: scale(0.92); }
+.dock-item.active { color: var(--ios-blue); transform: translateY(-2px) scale(1.03); }
 
-.dock-item:hover {
-  transform: translateY(-4px) scale(1.06);
-  color: var(--ios-ink);
-}
-
-.dock-item:active {
-  transform: scale(0.92);
-}
-
-.dock-item.active {
-  color: var(--ios-blue);
-  transform: translateY(-2px) scale(1.03);
-}
-
-/* ============================================================================
-   TAB STAGE & UNIQUE UI PER TAB (SPRING + STAGGER ENTRANCE)
-   ============================================================================ */
-.ios-main-stage {
-  position: relative;
-  z-index: 10;
-  max-width: 1180px;
-  margin: 22px auto 0;
-  padding: 0 18px 120px;
-}
-
-.ios-tab-view {
-  display: none;
-}
-
-.ios-tab-view.is-active {
-  display: block;
-}
+/* Tab Stage & Spring Stagger */
+.ios-main-stage { position: relative; z-index: 10; max-width: 1180px; margin: 22px auto 0; padding: 0 18px 120px; }
+.ios-tab-view { display: none; }
+.ios-tab-view.is-active { display: block; }
 
 @keyframes iosSpringEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(22px) scale(0.965);
-    filter: blur(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: translateY(22px) scale(0.965); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
-.stagger-item {
-  opacity: 0;
-  transform: translateY(18px) scale(0.97);
-}
-
+.stagger-item { opacity: 0; transform: translateY(18px) scale(0.97); }
 .ios-tab-view.is-active .stagger-item {
   animation: iosSpringEnter 0.65s var(--spring) forwards;
   animation-delay: calc(var(--stagger-i, 0) * 65ms);
 }
 
-/* ============================================================================
-   LIQUID GLASS SURFACES & CARDS (ZERO SQUARE BOXES)
-   ============================================================================ */
+/* Liquid Glass Cards & Badges */
 .glass-panel {
   background: var(--ios-surface);
   backdrop-filter: saturate(185%) blur(24px);
@@ -391,21 +273,10 @@ body {
   box-shadow: var(--shadow-glass);
   border-radius: var(--r-lg);
   padding: 24px;
-  transition:
-    transform 0.48s var(--spring),
-    box-shadow 0.42s var(--fluid),
-    background 0.3s ease;
+  transition: transform 0.48s var(--spring), box-shadow 0.42s var(--fluid), background 0.3s ease;
 }
-
-.ios-card:hover {
-  transform: translateY(-7px) scale(1.015);
-  background: var(--ios-surface-strong);
-  box-shadow: var(--shadow-float);
-}
-
-.ios-card:active {
-  transform: translateY(-2px) scale(0.985);
-}
+.ios-card:hover { transform: translateY(-7px) scale(1.015); background: var(--ios-surface-strong); box-shadow: var(--shadow-float); }
+.ios-card:active { transform: translateY(-2px) scale(0.985); }
 
 .ios-card-img {
   width: 100%;
@@ -416,11 +287,8 @@ body {
   box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.16);
   transition: transform 0.55s var(--spring);
 }
-.ios-card:hover .ios-card-img {
-  transform: scale(1.03);
-}
+.ios-card:hover .ios-card-img { transform: scale(1.03); }
 
-/* iOS Capsule Badges */
 .ios-badge {
   display: inline-flex;
   align-items: center;
@@ -429,7 +297,6 @@ body {
   border-radius: var(--r-pill);
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
   background: rgba(0, 122, 255, 0.12);
   color: var(--ios-blue);
   margin-bottom: 10px;
@@ -439,9 +306,7 @@ body {
 .ios-badge-red { background: rgba(255, 59, 48, 0.15); color: #dc2626; }
 .ios-badge-indigo { background: rgba(88, 86, 214, 0.15); color: var(--ios-indigo); }
 
-/* ============================================================================
-   iOS SPRING BUTTONS (TACTILE PRESS + SHIMMER GLOW)
-   ============================================================================ */
+/* iOS Spring Buttons */
 .ios-btn {
   position: relative;
   display: inline-flex;
@@ -457,12 +322,8 @@ body {
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
-  transition:
-    transform 0.44s var(--spring),
-    box-shadow 0.35s var(--fluid),
-    background 0.25s ease;
+  transition: transform 0.44s var(--spring), box-shadow 0.35s var(--fluid), background 0.25s ease;
 }
-
 .ios-btn::after {
   content: "";
   position: absolute;
@@ -474,66 +335,19 @@ body {
   transform: skewX(-20deg);
   transition: left 0.65s var(--fluid);
 }
+.ios-btn:hover::after { left: 140%; }
+.ios-btn:hover { transform: translateY(-3px) scale(1.03); }
+.ios-btn:active { transform: scale(0.93); }
+.ios-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-.ios-btn:hover::after {
-  left: 140%;
-}
+.ios-btn-primary { background: linear-gradient(135deg, var(--ios-blue), var(--ios-indigo)); color: #fff; box-shadow: 0 12px 24px -6px rgba(0, 122, 255, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.5); }
+.ios-btn-glass { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(16px); color: var(--ios-ink); border: 1px solid var(--ios-border); box-shadow: var(--shadow-glass); }
+.ios-btn-amber { background: linear-gradient(135deg, #ffcc00, var(--ios-amber)); color: var(--ios-ink); box-shadow: 0 10px 22px -6px rgba(255, 159, 10, 0.4); }
+.ios-btn-danger { background: linear-gradient(135deg, #ff5e54, var(--ios-red)); color: #fff; }
+.ios-btn-sm { padding: 7px 14px; font-size: 0.78rem; }
 
-.ios-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-}
-
-.ios-btn:active {
-  transform: scale(0.93);
-}
-
-.ios-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.ios-btn-primary {
-  background: linear-gradient(135deg, var(--ios-blue), var(--ios-indigo));
-  color: #ffffff;
-  box-shadow: 0 12px 24px -6px rgba(0, 122, 255, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-}
-
-.ios-btn-glass {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-  color: var(--ios-ink);
-  border: 1px solid var(--ios-border);
-  box-shadow: var(--shadow-glass);
-}
-
-.ios-btn-amber {
-  background: linear-gradient(135deg, #ffcc00, var(--ios-amber));
-  color: var(--ios-ink);
-  box-shadow: 0 10px 22px -6px rgba(255, 159, 10, 0.4);
-}
-
-.ios-btn-danger {
-  background: linear-gradient(135deg, #ff5e54, var(--ios-red));
-  color: #ffffff;
-}
-
-.ios-btn-sm {
-  padding: 7px 14px;
-  font-size: 0.78rem;
-}
-
-/* ============================================================================
-   DISTINCT PER-TAB UI LAYOUTS
-   ============================================================================ */
-/* Tab 1: Beranda (Bento Hero + Floating Stats + Kepsek Spotlight) */
-.bento-hero {
-  display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 22px;
-  align-items: stretch;
-  margin-bottom: 22px;
-}
-
+/* Distinct Per-Tab Layouts */
+.bento-hero { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 22px; align-items: stretch; margin-bottom: 22px; }
 .hero-glass-card {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.56));
   backdrop-filter: saturate(200%) blur(28px);
@@ -545,7 +359,6 @@ body {
   flex-direction: column;
   justify-content: center;
 }
-
 .hero-glass-card h2 {
   font-size: 2.35rem;
   line-height: 1.14;
@@ -556,7 +369,6 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
 .hero-visual-capsule {
   border-radius: var(--r-xl);
   overflow: hidden;
@@ -568,21 +380,9 @@ body {
   flex-direction: column;
   justify-content: space-between;
 }
+.hero-visual-capsule img { width: 100%; height: 240px; object-fit: cover; border-radius: var(--r-lg); }
 
-.hero-visual-capsule img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  border-radius: var(--r-lg);
-}
-
-.ios-stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
+.ios-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
 .ios-stat-pill-card {
   background: var(--ios-surface);
   backdrop-filter: blur(20px);
@@ -593,23 +393,10 @@ body {
   text-align: center;
   transition: transform 0.45s var(--spring);
 }
-.ios-stat-pill-card:hover {
-  transform: translateY(-6px) scale(1.03);
-}
-.ios-stat-val {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--ios-blue);
-  line-height: 1.1;
-}
-.ios-stat-lbl {
-  font-size: 0.82rem;
-  color: var(--ios-muted);
-  font-weight: 600;
-  margin-top: 4px;
-}
+.ios-stat-pill-card:hover { transform: translateY(-6px) scale(1.03); }
+.ios-stat-val { font-size: 2rem; font-weight: 800; color: var(--ios-blue); line-height: 1.1; }
+.ios-stat-lbl { font-size: 0.82rem; color: var(--ios-muted); font-weight: 600; margin-top: 4px; }
 
-/* Tab 2: Profil (Segmented Control + Kepsek & Directory) */
 .ios-segmented {
   display: inline-flex;
   flex-wrap: wrap;
@@ -620,10 +407,7 @@ body {
   backdrop-filter: blur(16px);
   margin: 0 auto 26px;
 }
-.seg-wrap {
-  display: flex;
-  justify-content: center;
-}
+.seg-wrap { display: flex; justify-content: center; }
 .seg-btn {
   border: none;
   background: transparent;
@@ -636,20 +420,11 @@ body {
   cursor: pointer;
   transition: all 0.42s var(--spring);
 }
-.seg-btn.active {
-  background: #ffffff;
-  color: var(--ios-ink);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-  transform: scale(1.02);
-}
+.seg-btn.active { background: #fff; color: var(--ios-ink); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); transform: scale(1.02); }
 
 .sub-panel { display: none; }
-.sub-panel.active {
-  display: block;
-  animation: iosSpringEnter 0.5s var(--spring);
-}
+.sub-panel.active { display: block; animation: iosSpringEnter 0.5s var(--spring); }
 
-/* Tab 3: Akademik & Kesiswaan (Dual Spotlight + Curriculum Chips) */
 .spotlight-banner {
   background: linear-gradient(135deg, rgba(0, 122, 255, 0.14), rgba(88, 86, 214, 0.16));
   backdrop-filter: blur(22px);
@@ -660,12 +435,7 @@ body {
   box-shadow: var(--shadow-glass);
 }
 
-/* Tab 4: Prestasi (iOS Floating Rows - No Harsh Table Borders) */
-.ios-list-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.ios-list-stack { display: flex; flex-direction: column; gap: 12px; }
 .ios-row-capsule {
   background: var(--ios-surface);
   backdrop-filter: blur(18px);
@@ -680,12 +450,8 @@ body {
   box-shadow: var(--shadow-glass);
   transition: transform 0.44s var(--spring), background 0.25s ease;
 }
-.ios-row-capsule:hover {
-  transform: translateX(6px) scale(1.01);
-  background: var(--ios-surface-strong);
-}
+.ios-row-capsule:hover { transform: translateX(6px) scale(1.01); background: var(--ios-surface-strong); }
 
-/* Grids & Forms */
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -695,51 +461,30 @@ body {
   padding: 12px 18px;
   border-radius: var(--r-sm);
   border: 1px solid rgba(15, 23, 42, 0.1);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   font-family: inherit;
   font-size: 0.9rem;
   color: var(--ios-ink);
   transition: all 0.3s var(--fluid);
 }
-.ios-input:focus {
-  outline: none;
-  background: #ffffff;
-  border-color: var(--ios-blue);
-  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.16);
-}
+.ios-input:focus { outline: none; background: #fff; border-color: var(--ios-blue); box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.16); }
 
 .form-field { margin-bottom: 14px; }
-.form-field label {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--ios-ink);
-}
+.form-field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--ios-ink); }
 
-/* ============================================================================
-   SKELETON SHIMMER (iOS LIQUID SHIMMER)
-   ============================================================================ */
 @keyframes iosShimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
-
 .skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.35) 25%,
-    rgba(255, 255, 255, 0.85) 50%,
-    rgba(255, 255, 255, 0.35) 75%
-  );
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 25%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0.35) 75%);
   background-size: 200% 100%;
   animation: iosShimmer 1.6s ease-in-out infinite;
   border-radius: var(--r-lg);
   min-height: 150px;
 }
 
-/* iOS Modal Sheet */
 .ios-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -751,12 +496,7 @@ body {
   padding: 18px;
   z-index: 2000;
 }
-.ios-modal-backdrop.open {
-  display: flex;
-  animation: iosFadeIn 0.25s ease;
-}
-@keyframes iosFadeIn { from { opacity: 0; } to { opacity: 1; } }
-
+.ios-modal-backdrop.open { display: flex; }
 .ios-modal-sheet {
   background: var(--ios-surface-strong);
   backdrop-filter: saturate(200%) blur(30px);
@@ -771,7 +511,6 @@ body {
   box-shadow: var(--shadow-float);
   animation: iosSpringEnter 0.48s var(--spring);
 }
-
 .ios-close-btn {
   position: absolute;
   top: 16px;
@@ -787,50 +526,71 @@ body {
   cursor: pointer;
   transition: transform 0.35s var(--spring), background 0.2s;
 }
-.ios-close-btn:hover {
-  transform: scale(1.12) rotate(90deg);
-  background: rgba(120, 120, 128, 0.28);
+.ios-close-btn:hover { transform: scale(1.12) rotate(90deg); background: rgba(120, 120, 128, 0.28); }
+
+.section-heading { text-align: center; max-width: 640px; margin: 0 auto 24px; }
+.section-heading h2 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; color: var(--ios-ink); margin-bottom: 6px; }
+.section-heading p { color: var(--ios-muted); font-size: 0.94rem; }
+
+.ios-footer-note { text-align: center; font-size: 0.8rem; color: var(--ios-muted); padding: 12px 0 24px; }
+.ios-footer-note a { color: var(--ios-blue); font-weight: 700; text-decoration: none; }
+
+/* ============================================================================
+   DEDICATED iOS ADMIN CONSOLE THEME (DISTINCT FROM PUBLIC PORTAL)
+   ============================================================================ */
+body.admin-console-body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(88, 86, 214, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(0, 122, 255, 0.14), transparent 42%),
+    #ececf4;
 }
 
-.section-heading {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto 24px;
-}
-.section-heading h2 {
-  font-size: 1.85rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--ios-ink);
-  margin-bottom: 6px;
-}
-.section-heading p {
-  color: var(--ios-muted);
-  font-size: 0.94rem;
+.admin-topbar {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: saturate(200%) blur(28px);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--r-xl);
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
 }
 
-.ios-footer-note {
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--ios-muted);
-  padding: 12px 0 24px;
+.admin-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
 }
-.ios-footer-note a {
-  color: var(--ios-blue);
-  font-weight: 700;
-  text-decoration: none;
+
+.admin-kpi-pill {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--r-lg);
+  padding: 16px 20px;
+  transition: transform 0.4s var(--spring);
 }
+.admin-kpi-pill:hover { transform: translateY(-4px); }
+.admin-kpi-num { font-size: 1.55rem; font-weight: 800; color: var(--ios-indigo); }
+.admin-kpi-label { font-size: 0.78rem; color: var(--ios-muted); font-weight: 600; }
 
 @media (max-width: 900px) {
   .bento-hero { grid-template-columns: 1fr; }
-  .ios-stats-row { grid-template-columns: repeat(2, 1fr); }
+  .ios-stats-row, .admin-kpi-strip { grid-template-columns: repeat(2, 1fr); }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .header-quick-pills { display: none; }
   .hero-glass-card h2 { font-size: 1.85rem; }
 }
 
 @media (max-width: 600px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .admin-kpi-strip { grid-template-columns: 1fr; }
   .glass-panel, .hero-glass-card { padding: 20px; border-radius: var(--r-lg); }
   .dock-item { padding: 8px 12px; font-size: 0.74rem; }
 }
