@@ -10,10 +10,10 @@
 export const USE_FIREBASE = true;
 
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY_DISINI",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyAiMB340TVjx8c0hB_ZgM0I0e9KgudIrv4",
+  authDomain: "ezy-portofolio.firebaseapp.com",
+  projectId: "ezy-portofolio",
+  storageBucket: "ezy-portofolio.firebasestorage.app",
+  messagingSenderId: "358919095150",
+  appId: "1:358919095150:web:4db5042e3d8bc64c46b77f"
 };
