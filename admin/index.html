@@ -3,65 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin iOS Control — SMPN 02 Nalumsari</title>
+  <title>Konsol Manajemen Admin — SMPN 02 Nalumsari</title>
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 </head>
-<body>
+<body class="admin-console-body">
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
 
+  <!-- Login Screen -->
   <div id="loginScreen" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; position:relative; z-index:10;">
-    <div class="glass-panel" style="max-width:410px; width:100%;">
+    <div class="glass-panel" style="max-width:420px; width:100%;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
-        <div class="brand-squircle">02</div>
+        <div class="brand-squircle" style="background:linear-gradient(145deg, var(--ios-indigo), var(--ios-blue));">ID</div>
         <div>
-          <h2 style="font-size:1.15rem;">Admin iOS Control</h2>
+          <h2 style="font-size:1.2rem;">Konsol Admin Sekolah</h2>
           <small style="color:var(--ios-muted);">SMP Negeri 02 Nalumsari</small>
         </div>
       </div>
-      <div id="modeBadgeLogin" style="margin-bottom:12px;"></div>
+      <div id="modeBadgeLogin" style="margin-bottom:14px;"></div>
       <form id="loginForm">
         <div class="form-field"><label>Email Admin</label><input type="email" id="adminUser" class="ios-input" required placeholder="admin@smpn02nalumsari.sch.id"></div>
         <div class="form-field"><label>Kata Sandi</label><input type="password" id="adminPass" class="ios-input" required placeholder="••••••••"></div>
-        <button type="submit" id="loginSubmitBtn" class="ios-btn ios-btn-primary" style="width:100%;">Masuk Dashboard</button>
+        <button type="submit" id="loginSubmitBtn" class="ios-btn ios-btn-primary" style="width:100%;">Masuk Konsol Admin</button>
       </form>
       <div id="demoHintBox" style="margin-top:14px; font-size:0.78rem; color:var(--ios-muted);">
         Mode Lokal: <code>admin@smpn02nalumsari.sch.id</code> / <code>admin123</code>
       </div>
-      <div style="text-align:center; margin-top:12px;"><a href="/" style="font-size:0.84rem; color:var(--ios-blue); text-decoration:none; font-weight:700;">← Kembali ke Web Sekolah</a></div>
+      <div style="text-align:center; margin-top:14px;">
+        <a href="/" class="ios-btn ios-btn-glass ios-btn-sm">Lihat Web Publik</a>
+      </div>
     </div>
   </div>
 
-  <div id="dashboardScreen" style="display:none; position:relative; z-index:10; max-width:1180px; margin:20px auto; padding:0 18px 120px;">
-    <div class="ios-header-glass" style="margin-bottom:20px; flex-wrap:wrap;">
+  <!-- Admin Dashboard (Strictly Management UI, zero "Buka Admin" buttons) -->
+  <div id="dashboardScreen" style="display:none; position:relative; z-index:10; max-width:1180px; margin:20px auto; padding:0 18px 100px;">
+    <div class="admin-topbar">
       <div>
-        <h2 id="pageHeading" style="font-size:1.25rem;">Ringkasan Admin</h2>
+        <span class="ios-badge ios-badge-indigo" style="margin-bottom:4px;">Mode Pengelola Konten</span>
+        <h2 style="font-size:1.35rem;">Pusat Kendali Konten & Data</h2>
         <small id="cloudSyncStatus" style="color:var(--ios-muted);"></small>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <span id="adminEmailLabel" style="font-size:0.76rem; color:var(--ios-muted);"></span>
-        <a href="/" class="ios-btn ios-btn-glass ios-btn-sm">Web Publik</a>
-        <button id="resetDemoBtn" class="ios-btn ios-btn-glass ios-btn-sm">Reset</button>
-        <button id="logoutBtn" class="ios-btn ios-btn-danger ios-btn-sm">Keluar</button>
+        <span id="adminEmailLabel" style="font-size:0.78rem; color:var(--ios-muted); font-weight:600;"></span>
+        <a href="/" class="ios-btn ios-btn-glass ios-btn-sm">Pratinjau Web</a>
+        <button type="button" id="resetDemoBtn" class="ios-btn ios-btn-glass ios-btn-sm">Reset Data</button>
+        <button type="button" id="logoutBtn" class="ios-btn ios-btn-danger ios-btn-sm">Keluar</button>
       </div>
     </div>
 
+    <!-- Admin KPI Strip -->
+    <div class="admin-kpi-strip">
+      <div class="admin-kpi-pill">
+        <div class="admin-kpi-num" id="kpiAcara">0</div>
+        <div class="admin-kpi-label">Total Acara & Berita</div>
+      </div>
+      <div class="admin-kpi-pill">
+        <div class="admin-kpi-num" id="kpiPrestasi">0</div>
+        <div class="admin-kpi-label">Data Prestasi</div>
+      </div>
+      <div class="admin-kpi-pill">
+        <div class="admin-kpi-num" id="kpiPpdbStatus">Aktif</div>
+        <div class="admin-kpi-label">Status PPDB</div>
+      </div>
+      <div class="admin-kpi-pill">
+        <div class="admin-kpi-num" id="kpiPesan">0</div>
+        <div class="admin-kpi-label">Pesan Masuk</div>
+      </div>
+    </div>
+
+    <!-- Admin Segmented Modules -->
     <div class="seg-wrap">
       <div class="ios-segmented">
-        <button class="seg-btn active" data-adm-tab="adm-acara">Acara & Berita</button>
-        <button class="seg-btn" data-adm-tab="adm-prestasi">Prestasi</button>
-        <button class="seg-btn" data-adm-tab="adm-ppdb">PPDB</button>
-        <button class="seg-btn" data-adm-tab="adm-profil">Identitas</button>
-        <button class="seg-btn" data-adm-tab="adm-pesan">Pesan (<span id="pesanCount">0</span>)</button>
+        <button type="button" class="seg-btn active" data-adm-tab="adm-acara">Kelola Acara</button>
+        <button type="button" class="seg-btn" data-adm-tab="adm-prestasi">Kelola Prestasi</button>
+        <button type="button" class="seg-btn" data-adm-tab="adm-ppdb">Atur PPDB</button>
+        <button type="button" class="seg-btn" data-adm-tab="adm-profil">Statistik & Tagline</button>
+        <button type="button" class="seg-btn" data-adm-tab="adm-pesan">Kotak Masuk (<span id="pesanCount">0</span>)</button>
       </div>
     </div>
 
     <section id="adm-acara" class="sub-panel active">
       <div class="ios-card" style="margin-bottom:20px;">
-        <h3 style="margin-bottom:12px;">Tambah Acara / Berita</h3>
+        <h3 style="margin-bottom:14px;">Publikasikan Acara / Berita Baru</h3>
         <form id="formAcara">
           <div class="grid-2">
-            <div class="form-field"><label>Judul</label><input type="text" id="acJudul" class="ios-input" required></div>
+            <div class="form-field"><label>Judul Acara</label><input type="text" id="acJudul" class="ios-input" required></div>
             <div class="form-field"><label>Kategori</label><select id="acKategori" class="ios-input"><option>Acara Utama</option><option>Akademik</option><option>Kesiswaan</option></select></div>
             <div class="form-field"><label>Tanggal</label><input type="date" id="acTanggal" class="ios-input" required></div>
             <div class="form-field"><label>Lokasi</label><input type="text" id="acLokasi" class="ios-input" required></div>
@@ -69,8 +96,8 @@
           <div class="form-field"><label>URL Gambar</label><input type="text" id="acGambar" class="ios-input" value="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80"></div>
           <div class="form-field"><label>Ringkasan</label><input type="text" id="acRingkasan" class="ios-input" required></div>
           <div class="form-field"><label>Isi Lengkap</label><textarea id="acIsi" rows="3" class="ios-input" required></textarea></div>
-          <label style="display:inline-flex; gap:6px; font-size:0.85rem; margin-right:16px;"><input type="checkbox" id="acPinned"> Sematkan (Pin)</label>
-          <button type="submit" class="ios-btn ios-btn-primary">Publikasikan Acara</button>
+          <label style="display:inline-flex; gap:6px; font-size:0.85rem; margin-right:16px;"><input type="checkbox" id="acPinned"> Sematkan di Teratas</label>
+          <button type="submit" class="ios-btn ios-btn-primary">Simpan & Publikasikan</button>
         </form>
       </div>
       <div id="adminAcaraList" class="ios-list-stack"></div>
@@ -78,11 +105,11 @@
 
     <section id="adm-prestasi" class="sub-panel">
       <div class="ios-card" style="margin-bottom:20px;">
-        <h3 style="margin-bottom:12px;">Tambah Prestasi</h3>
+        <h3 style="margin-bottom:14px;">Input Prestasi Siswa</h3>
         <form id="formPrestasi">
           <div class="grid-2">
-            <div class="form-field"><label>Kejuaraan</label><input type="text" id="prJudul" class="ios-input" required></div>
-            <div class="form-field"><label>Peraih</label><input type="text" id="prPeraih" class="ios-input" required></div>
+            <div class="form-field"><label>Nama Kejuaraan</label><input type="text" id="prJudul" class="ios-input" required></div>
+            <div class="form-field"><label>Nama Siswa / Tim Peraih</label><input type="text" id="prPeraih" class="ios-input" required></div>
             <div class="form-field"><label>Bidang</label><select id="prKategori" class="ios-input"><option>Akademik</option><option>Non-Akademik</option></select></div>
             <div class="form-field"><label>Tingkat & Tahun</label><div style="display:flex; gap:8px;"><input type="text" id="prTingkat" class="ios-input" required placeholder="Kabupaten"><input type="text" id="prTahun" class="ios-input" value="2026" style="width:100px;" required></div></div>
           </div>
@@ -94,25 +121,25 @@
 
     <section id="adm-ppdb" class="sub-panel">
       <div class="ios-card">
-        <h3 style="margin-bottom:12px;">Pengaturan PPDB</h3>
+        <h3 style="margin-bottom:14px;">Konfigurasi PPDB</h3>
         <form id="formPpdb">
-          <div class="form-field"><label style="display:flex; gap:8px; align-items:center;"><input type="checkbox" id="setPpdbAktif"> Aktifkan Banner PPDB</label></div>
+          <div class="form-field"><label style="display:flex; gap:8px; align-items:center;"><input type="checkbox" id="setPpdbAktif"> Tampilkan Banner & Status PPDB Aktif</label></div>
           <div class="form-field"><label>Teks Banner</label><input type="text" id="setPpdbBanner" class="ios-input"></div>
-          <div class="form-field"><label>Kuota</label><input type="text" id="setPpdbKuota" class="ios-input"></div>
-          <div class="form-field"><label>Jadwal</label><input type="text" id="setPpdbJadwal" class="ios-input"></div>
-          <button type="submit" class="ios-btn ios-btn-amber">Simpan PPDB</button>
+          <div class="form-field"><label>Kuota Penerimaan</label><input type="text" id="setPpdbKuota" class="ios-input"></div>
+          <div class="form-field"><label>Jadwal Pendaftaran</label><input type="text" id="setPpdbJadwal" class="ios-input"></div>
+          <button type="submit" class="ios-btn ios-btn-amber">Simpan Pengaturan PPDB</button>
         </form>
       </div>
     </section>
 
     <section id="adm-profil" class="sub-panel">
       <div class="ios-card">
-        <h3 style="margin-bottom:12px;">Statistik & Tagline</h3>
+        <h3 style="margin-bottom:14px;">Statistik Angka & Tagline Beranda</h3>
         <form id="formProfil">
           <div class="grid-4">
-            <div class="form-field"><label>Siswa</label><input type="text" id="setSiswa" class="ios-input"></div>
-            <div class="form-field"><label>Guru</label><input type="text" id="setGuru" class="ios-input"></div>
-            <div class="form-field"><label>Ekskul</label><input type="text" id="setEkskul" class="ios-input"></div>
+            <div class="form-field"><label>Jumlah Siswa</label><input type="text" id="setSiswa" class="ios-input"></div>
+            <div class="form-field"><label>Guru & Staf</label><input type="text" id="setGuru" class="ios-input"></div>
+            <div class="form-field"><label>Ekstrakurikuler</label><input type="text" id="setEkskul" class="ios-input"></div>
             <div class="form-field"><label>Akreditasi</label><input type="text" id="setAkreditasi" class="ios-input"></div>
           </div>
           <div class="form-field"><label>Tagline Hero</label><input type="text" id="setTagline" class="ios-input"></div>
