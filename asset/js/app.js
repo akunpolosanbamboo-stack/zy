@@ -12,7 +12,6 @@ function assignStaggerIndexes(container) {
   const items = container.querySelectorAll('.stagger-item');
   items.forEach((el, idx) => {
     el.style.setProperty('--stagger-i', idx);
-    // Restart CSS spring animation cleanly on tab entry
     el.style.animation = 'none';
     void el.offsetWidth;
     el.style.animation = '';
@@ -20,7 +19,6 @@ function assignStaggerIndexes(container) {
 }
 
 function initMotionEngines() {
-  // 1. Lenis smooth scroll
   if (window.Lenis) {
     const lenis = new window.Lenis({
       duration: 1.15,
@@ -34,7 +32,6 @@ function initMotionEngines() {
     requestAnimationFrame(raf);
   }
 
-  // 2. GSAP ambient float & hero entrance
   if (window.gsap) {
     window.gsap.from('.ios-header-glass', {
       y: -24,
@@ -186,7 +183,7 @@ function renderAll(data) {
           <h4>${u.judul}</h4>
           <small style="color:var(--ios-muted);">${u.ukuran}</small>
         </div>
-        <a href="${u.link}" target="_blank" class="ios-btn ios-btn-primary ios-btn-sm" onclick="if(this.getAttribute('href')==='#'){alert('Tautan file bisa diatur di /admin.'); return false;}">Unduh</a>
+        <a href="${u.link}" target="_blank" class="ios-btn ios-btn-primary ios-btn-sm" onclick="if(this.getAttribute('href')==='#'){alert('Tautan file bisa diatur di halaman Admin.'); return false;}">Unduh</a>
       </div>
     `).join('');
   }
@@ -209,7 +206,7 @@ function renderAll(data) {
   setText('kontakEmail', s.email);
   setText('kontakJam', s.jamLayanan);
   const waBtn = document.getElementById('waPanitiaBtn');
-  if (waBtn) waBtn.href = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Halo Admin SMPN 02 Nalumsari, saya ingin bertanya informasi PPDB.')}`;
+  if (waBtn) waBtn.href = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Halo Panitia PPDB SMPN 02 Nalumsari, saya ingin bertanya informasi PPDB.')}`;
   const mapsFrame = document.getElementById('mapsFrame');
   if (mapsFrame) mapsFrame.src = s.mapsEmbed;
 
@@ -289,9 +286,7 @@ function renderAcara() {
 document.addEventListener('DOMContentLoaded', async () => {
   initMotionEngines();
 
-  // Dock tab navigation + liquid thumb
-  const dockButtons = document.querySelectorAll('.dock-item');
-  dockButtons.forEach(btn => {
+  document.querySelectorAll('.dock-item').forEach(btn => {
     btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
   });
 
@@ -303,12 +298,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   requestAnimationFrame(() => {
-    const activeDock = document.querySelector('.dock-item.active');
-    updateDockThumb(activeDock);
+    updateDockThumb(document.querySelector('.dock-item.active'));
   });
   window.addEventListener('resize', () => updateDockThumb(document.querySelector('.dock-item.active')));
 
-  // Segmented controls inside Profil & Publikasi
   document.querySelectorAll('.seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const group = btn.dataset.segGroup;
@@ -323,7 +316,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  // Prestasi filter
   document.querySelectorAll('[data-pr-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-pr-filter]').forEach(b => b.classList.remove('active'));
@@ -361,7 +353,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         tanggal: new Date().toLocaleString('id-ID'),
         dibaca: false
       });
-      alert('Pesan berhasil dikirim ke Admin SMPN 02 Nalumsari!');
+      alert('Pesan berhasil dikirim ke Sekretariat SMPN 02 Nalumsari!');
       e.target.reset();
     } finally {
       btn.disabled = false;
@@ -369,7 +361,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  // Render cached immediately + sync Firebase
   renderAll(store.loadLocal());
   const cloudData = await store.fetchAll();
   renderAll(cloudData);
