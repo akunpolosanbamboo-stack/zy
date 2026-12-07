@@ -4,23 +4,27 @@ let db = null;
 
 async function renderAdmin() {
   document.getElementById('cloudSyncStatus').textContent = store.isCloudMode()
-    ? 'Firebase Cloud Firestore Aktif'
-    : 'Mode Lokal (Isi firebase-config.js untuk Cloud)';
+    ? 'Sinkronisasi Firebase Cloud Firestore Aktif'
+    : 'Mode Lokal Browser (Aktifkan Firebase di firebase-config.js untuk Cloud)';
 
   db = await store.fetchAll();
   document.getElementById('pesanCount').textContent = db.pesan.length;
+  document.getElementById('kpiAcara').textContent = db.acara.length;
+  document.getElementById('kpiPrestasi').textContent = db.prestasi.length;
+  document.getElementById('kpiPpdbStatus').textContent = db.settings.ppdb.aktif ? 'Dibuka' : 'Ditutup';
+  document.getElementById('kpiPesan').textContent = db.pesan.length;
 
   document.getElementById('adminAcaraList').innerHTML = db.acara.map(a => `
     <div class="ios-row-capsule">
-      <div><strong>${a.judul}</strong> <small style="color:var(--ios-muted);">(${a.tanggal})</small></div>
-      <button class="ios-btn ios-btn-danger ios-btn-sm" data-del-ac="${a.id}">Hapus</button>
+      <div><strong>${a.judul}</strong> <small style="color:var(--ios-muted);">(${a.tanggal} • ${a.kategori})</small></div>
+      <button type="button" class="ios-btn ios-btn-danger ios-btn-sm" data-del-ac="${a.id}">Hapus</button>
     </div>
   `).join('');
 
   document.getElementById('adminPrestasiList').innerHTML = db.prestasi.map(p => `
     <div class="ios-row-capsule">
       <div><strong>${p.judul}</strong> — <small>${p.peraih} (${p.tahun})</small></div>
-      <button class="ios-btn ios-btn-danger ios-btn-sm" data-del-pr="${p.id}">Hapus</button>
+      <button type="button" class="ios-btn ios-btn-danger ios-btn-sm" data-del-pr="${p.id}">Hapus</button>
     </div>
   `).join('');
 
@@ -40,9 +44,9 @@ async function renderAdmin() {
       <strong>${m.nama}</strong> <small style="color:var(--ios-muted);">• ${m.tanggal}</small>
       <div style="font-size:0.8rem; color:var(--ios-blue); margin:4px 0;">${m.kontak} — ${m.subjek}</div>
       <p style="font-size:0.88rem; margin-bottom:10px;">${m.isi}</p>
-      <button class="ios-btn ios-btn-danger ios-btn-sm" data-del-msg="${m.id}">Hapus</button>
+      <button type="button" class="ios-btn ios-btn-danger ios-btn-sm" data-del-msg="${m.id}">Hapus</button>
     </div>
-  `).join('') : '<p style="color:var(--ios-muted);">Belum ada pesan masuk.</p>';
+  `).join('') : '<p style="color:var(--ios-muted);">Belum ada pesan masuk dari pengunjung.</p>';
 
   document.querySelectorAll('[data-del-ac]').forEach(b => b.onclick = async () => {
     await store.updateSection('acara', db.acara.filter(x => x.id !== b.dataset.delAc));
@@ -99,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('resetDemoBtn').addEventListener('click', async () => {
-    if (confirm('Reset data awal?')) { await store.resetDemo(); renderAdmin(); }
+    if (confirm('Kembalikan data ke pengaturan awal?')) { await store.resetDemo(); renderAdmin(); }
   });
 
   document.querySelectorAll('[data-adm-tab]').forEach(btn => {
@@ -128,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     await store.updateSection('acara', db.acara);
     e.target.reset();
     renderAdmin();
-    alert('Acara dipublikasikan!');
+    alert('Acara berhasil dipublikasikan!');
   });
 
   document.getElementById('formPrestasi').addEventListener('submit', async (e) => {
@@ -144,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     await store.updateSection('prestasi', db.prestasi);
     e.target.reset();
     renderAdmin();
-    alert('Prestasi ditambahkan!');
+    alert('Prestasi berhasil disimpan!');
   });
 
   document.getElementById('formPpdb').addEventListener('submit', async (e) => {
@@ -154,7 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
     db.settings.ppdb.kuota = document.getElementById('setPpdbKuota').value;
     db.settings.ppdb.jadwal = document.getElementById('setPpdbJadwal').value;
     await store.updateSection('settings', db.settings);
-    alert('PPDB tersimpan!');
+    renderAdmin();
+    alert('Pengaturan PPDB tersimpan!');
   });
 
   document.getElementById('formProfil').addEventListener('submit', async (e) => {
@@ -165,6 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     db.settings.stats.akreditasi = document.getElementById('setAkreditasi').value;
     db.settings.tagline = document.getElementById('setTagline').value;
     await store.updateSection('settings', db.settings);
-    alert('Profil tersimpan!');
+    renderAdmin();
+    alert('Statistik & tagline tersimpan!');
   });
 });
